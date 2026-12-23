@@ -225,3 +225,22 @@ ol.ordenar li.fijo{background:#e3efcf}
 .ll-entera.cogida .flecha,.ll-entera.dentro .flecha{display:none}
 @keyframes sube{50%{transform:translateY(-10px);opacity:.4}}
 .aviso-llave{font:italic 18px "EB Garamond",serif;color:var(--brass3);min-height:1.5em;margin:4px 0}
+
+/* La lupa de Bimbo */
+.lupa-caja{position:relative;width:100%;overflow:hidden;border-radius:4px;touch-action:none;-webkit-user-select:none;user-select:none;cursor:none;background:#12040a}
+.lupa-caja .fondo{display:block;width:100%;height:100%;object-fit:fill;filter:brightness(.3) sepia(.7) blur(2.5px);transform:scale(1.02);pointer-events:none;-webkit-user-drag:none;transition:filter 1.2s}
+.lupa-caja.clara .fondo{filter:none}
+.lupa-caja.clara .lente{opacity:0}
+.lente{position:absolute;left:0;top:0;pointer-events:none;z-index:3;filter:drop-shadow(0 10px 12px #000c);transition:opacity .5s}
+.lente svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lente .cristal{position:absolute;left:6%;top:6%;width:78%;height:78%;border-radius:50%;background-repeat:no-repeat;background-color:#12040a;box-shadow:inset 0 0 18px #000a}
+.lupa-caja .hallada{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid var(--brass3);box-shadow:0 0 12px #e3b04b,inset 0 0 8px #e3b04b88;z-index:2;pointer-events:none;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+.lupa-caja .zona{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#f7dc93aa,transparent 68%);z-index:2;pointer-events:none;animation:zona 2.6s both}
+@keyframes zona{0%,100%{opacity:0}30%,70%{opacity:1}}
+.busca{font:italic 19px/1.35 "EB Garamond",serif;color:var(--brass3);margin:6px 0 10px;min-height:2.7em;text-align:center}
+.olfato{display:flex;width:100%;align-items:center;gap:10px;margin:14px 0 0;font-size:15px;color:var(--dim)}
+.olfato div{flex:1;height:10px;border-radius:9px;background:linear-gradient(90deg,#3f6fb5,#e3b04b 60%,#d23a2a);position:relative}
+.olfato i{position:absolute;top:50%;left:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff6d5;border:3px solid #7a1220;transition:left .15s}
+.olfato span{min-width:5.4em}
+.pantalla-video.llave{background:#210208}
+.pantalla-video.llave .tapar{display:none}

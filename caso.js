@@ -176,6 +176,37 @@ window.Caso = (() => {
       await habla('celebra', p.alFinal);
     },
 
+    // La lupa de Bimbo: buscar pistas escondidas en una foto a oscuras. `sub.n` cuenta las encontradas.
+    async lupa(p, sub) {
+      if (sub.n == null) { await intro('lupa', p.dice); sub.n = 0; sub.ayudas = p.ayudas || 2; S.guardar(); }
+      html(cabecera() + '<h2>' + (p.titulo || 'La lupa de Bimbo') + '</h2><div class="progreso" id="halladas"></div><p class="busca" id="busca"></p><div class="marco"><div id="foto-lupa"></div></div>' +
+        '<div class="olfato"><span id="olf-t">Frío</span><div><i id="olf"></i></div></div><div class="row"><button class="ghost" id="b-olfato"></button></div>');
+      const caja = document.getElementById('foto-lupa'), ba = document.getElementById('b-olfato');
+      const lu = window.Lupa(caja, p.foto, {alMover: c => { document.getElementById('olf').style.left = c * 100 + '%'; document.getElementById('olf-t').textContent = c > .88 ? '¡Ahí!' : c > .68 ? 'Caliente' : c > .4 ? 'Templado' : 'Frío'; }});
+      const pintar = () => {
+        document.getElementById('halladas').innerHTML = p.pistas.map((_, i) => '<i class="' + (i < sub.n ? 'hecha' : i === sub.n ? 'ahora' : '') + '"></i>').join('');
+        ba.textContent = sub.ayudas ? 'Pedir olfato a Bimbo (quedan ' + sub.ayudas + ')' : 'Sin ayudas'; ba.disabled = !sub.ayudas;
+      };
+      ba.onclick = () => { if (!sub.ayudas) return; S.despertar(); sub.ayudas--; S.guardar(); pintar(); S.SFX.paso(); lu.ayuda(); };
+      p.pistas.slice(0, sub.n).forEach(lu.hallada);
+      while (sub.n < p.pistas.length) {
+        const pi = p.pistas[sub.n];
+        pintar(); document.getElementById('busca').textContent = pi.q;
+        await lu.buscar(pi);
+        S.SFX.metal(); S.rafaga(...S.centro(caja.lastElementChild), 35, 4);
+        sub.n++; S.guardar(); pintar();
+        await S.espera(500);
+        if (pi.r) await habla('sorpresa', [pi.r]);
+      }
+      document.getElementById('busca').textContent = p.pie || '';
+      caja.classList.add('clara'); caja.style.pointerEvents = 'none';
+      raiz.querySelector('.olfato').remove(); ba.parentNode.remove();
+      S.SFX.magia(); S.rafaga(...S.centro(caja), 80, 7);
+      await S.espera(900);
+      await boton('Continuar');
+      await habla('celebra', p.alFinal);
+    },
+
     // Reto por WhatsApp: el cómplice tiene el código.
     async whatsapp(p, sub) {
       if (!sub.visto) { await intro('senala', p.dice); sub.visto = true; S.guardar(); }
@@ -361,19 +392,22 @@ window.Caso = (() => {
       await habla('celebra', dice);
       if (completa && abre) {
         await boton('Montar la llave');
+        // El vídeo se prepara dentro del toque: así el iPhone deja que suene después de arrastrar la llave.
+        const pv = document.createElement('div'); pv.className = 'pantalla-video llave';
+        pv.innerHTML = '<video playsinline webkit-playsinline preload="auto" src="' + (p.video || 'bimbo/bimbo-llave.mp4') + '"></video><div class="tapar"></div>';
+        const v = pv.querySelector('video'); v.muted = !S.sonidoOn();
+        v.play().catch(() => {}); v.pause();
         html(cabecera() + '<p class="aviso-llave" id="av-ll"></p><div id="mesa"></div>');
         await window.Llave(document.getElementById('mesa'), {
-          piezas: c.de, rom: c.rom, aviso: t => { document.getElementById('av-ll').textContent = t; }, chispas: (x, y, n) => S.rafaga(x, y, n, 6),
+          piezas: c.de, rom: c.rom, abreBimbo: true, aviso: t => { document.getElementById('av-ll').textContent = t; }, chispas: (x, y, n) => S.rafaga(x, y, n, 6),
           sonido: {coger: () => S.SFX.tic(), encaja: () => S.SFX.metal(), entra: () => S.SFX.metal(), abre: () => { S.SFX.golpe(); S.SFX.magia(); }}
         });
         prog.hecho = true; S.guardar();
-        // Bimbo celebra en vídeo (se reproduce una vez y se queda quieto en el último fotograma).
-        const pv = document.createElement('div'); pv.className = 'pantalla-video';
-        pv.innerHTML = '<video playsinline webkit-playsinline preload="auto" src="' + (p.video || 'bimbo/bimbo-celebra.mp4') + '"></video><div class="tapar"></div>';
-        document.body.appendChild(pv); const v = pv.querySelector('video'); v.muted = !S.sonidoOn();
+        // Bimbo da la última vuelta a la llave y abre el candado, en vídeo.
+        document.body.appendChild(pv);
         let fin = false; v.onended = () => { fin = true; }; v.onerror = () => { fin = true; }; pv.onclick = () => { fin = true; };
         S.musica(0.08);
-        try { await v.play(); } catch (e) { fin = true; }
+        try { await v.play(); } catch (e) { v.muted = true; try { await v.play(); } catch (e2) { fin = true; } }
         pv.classList.add('v'); const t0 = Date.now();
         while (!fin && Date.now() - t0 < 9500) await S.espera(150);
         html('<div class="abierto"><div class="candado-cae">' + window.SL.candadoSVG(c.rom) + '</div><h2>Candado ' + c.rom + ' abierto</h2>' +

@@ -104,7 +104,7 @@ button.link{background:none;border:0;box-shadow:none;color:var(--dim);font:16px 
 .saltar{font:14px "Special Elite",monospace;color:var(--dim);margin-top:30px}
 
 /* 3. Encargo */
-#encargo{justify-content:center}
+#encargo{justify-content:center;overflow-x:clip}
 .contrato{position:relative;width:100%;background:var(--paper);color:var(--ink);padding:24px 22px 26px;border-radius:3px;text-align:left;font:15.5px/1.6 "Special Elite",monospace;box-shadow:0 20px 44px #000d;transform:rotate(.7deg);background-image:radial-gradient(120% 90% at 50% 40%,transparent 60%,#8a64302e)}
 .contrato h3{font:700 20px/1.2 Cinzel,serif;text-align:center;margin:0 0 4px;letter-spacing:.06em}
 .contrato .num{text-align:center;font-size:13px;margin-bottom:14px;color:#2a1a12aa}
@@ -112,7 +112,15 @@ button.link{background:none;border:0;box-shadow:none;color:var(--dim);font:16px 
 .contrato dt{color:#2a1a12aa}
 .contrato dd{margin:0}
 .contrato .linea{margin-top:18px;border-top:1.5px dashed #2a1a1266;padding-top:6px;font-size:13px;color:#2a1a12aa}
-.aceptado{position:absolute;left:50%;top:52%;font:700 38px/1 Cinzel,serif;letter-spacing:.08em;color:#b0141f;border:5px double #b0141f;padding:8px 14px;border-radius:8px;transform:translate(-50%,-50%) rotate(-14deg) scale(3);opacity:0;mix-blend-mode:multiply;pointer-events:none}
+.firma-caja{position:relative;height:0;overflow:hidden;opacity:0;border-radius:6px;transition:height .5s cubic-bezier(.3,1.2,.5,1),opacity .4s,margin .5s}
+.firma-caja.v{height:130px;opacity:1;margin-top:18px;background:#fff8e6;box-shadow:inset 0 0 0 2px #2a1a1255,inset 0 2px 10px #8a643033}
+.firma-caja.v+.linea{margin-top:8px;border-top:0;padding-top:0;text-align:center}
+.firma-caja canvas{display:block;width:100%;height:130px;touch-action:none;cursor:crosshair}
+.firma-caja span{position:absolute;inset:0;display:grid;place-items:center;color:#2a1a1288;pointer-events:none;transition:opacity .25s;animation:parpadeo 1.8s infinite}
+.firma-caja.escrita span{opacity:0;animation:none}
+.firma-caja.hecha{box-shadow:none;background:none}
+.firma-caja.hecha canvas{pointer-events:none}
+.aceptado{position:absolute;left:50%;top:44%;font:700 38px/1 Cinzel,serif;letter-spacing:.08em;color:#b0141f;border:5px double #b0141f;padding:8px 14px;border-radius:8px;transform:translate(-50%,-50%) rotate(-14deg) scale(3);opacity:0;mix-blend-mode:multiply;pointer-events:none}
 .aceptado.v{animation:sellar .35s cubic-bezier(.6,0,.8,1.4) forwards}
 @keyframes sellar{to{opacity:.85;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}}
 .tiembla{animation:tiembla .4s}
@@ -223,10 +231,11 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
     <dl>
       <dt>Destinataria</dt><dd>Lucía</dd>
       <dt>Misión</dt><dd>Abrir los seis candados del cofre</dd>
-      <dt>Herramientas</dt><dd>Memoria, ingenio y un cómplice</dd>
+      <dt>Herramientas</dt><dd>Memoria, ingenio y algún cómplice</dd>
       <dt>Plazo</dt><dd>16 de enero de 2027</dd>
       <dt>Recompensa</dt><dd>Lo que haya dentro del cofre</dd>
     </dl>
+    <div class="firma-caja" id="firma-caja"><canvas id="firma-lienzo" aria-label="Recuadro para firmar con el dedo"></canvas><span id="firma-pista">Firma aquí con el dedo</span></div>
     <div class="linea">Firma de la destinataria</div>
     <div class="aceptado" id="aceptado">Aceptado</div>
   </div>
@@ -234,6 +243,10 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
   <div class="row" id="encargo-b">
     <button id="b-acepto">Acepto</button>
     <button id="b-pensar" class="ghost">Necesito pensarlo</button>
+  </div>
+  <div class="row" id="firma-b" hidden>
+    <button id="b-firmar" disabled>Firmar</button>
+    <button id="b-borrar" class="ghost">Borrar</button>
   </div>
 </section>
 
@@ -325,6 +338,7 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
 </main>
 <script src="puzle.js"></script>
 <script src="llave.js"></script>
+<script src="lupa.js"></script>
 <script src="dias.js"></script>
 <script src="caso.js"></script>
 <script>
@@ -349,7 +363,7 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
   ];
   const REGLAS = [
     'Cada mañana a las 9:00 se abre una prueba nueva, del 25 de diciembre al 15 de enero.',
-    'Algunas pruebas necesitan a tu cómplice: tendrás que mandarle algo a tu nen por WhatsApp. Él te dará el código.'
+    'Algunas pruebas necesitan un cómplice: tendrás que enviarle algo a alguien por WhatsApp. Esa persona te dará el código.'
   ];
 
   /* ===== Dibujos ===== */
@@ -575,11 +589,53 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
   /* 3. Encargo: los dos caminos acaban en el mismo sitio */
   let huidas = 0;
   function encargo() {
-    huidas = 0; $('encargo-b').hidden = false; $('encargo-t').textContent = '';
+    huidas = 0; $('encargo-b').hidden = false; $('firma-b').hidden = true; $('firma-caja').className = 'firma-caja'; $('encargo-t').textContent = '';
     $('aceptado').classList.remove('v'); $('b-pensar').style.transform = ''; $('b-pensar').textContent = 'Necesito pensarlo';
   }
+  // Firma con el dedo. Los trazos se guardan en tanto por uno del recuadro.
+  let trazos = [], largo = 0;
+  const lienzo = $('firma-lienzo');
+  function dibujarFirma() {
+    const w = lienzo.clientWidth, h = 130, g = lienzo.getContext('2d');
+    lienzo.width = w * dpr; lienzo.height = h * dpr; g.scale(dpr, dpr);
+    g.strokeStyle = g.fillStyle = '#1d2a6b'; g.lineCap = g.lineJoin = 'round'; g.lineWidth = 2.6;
+    for (const t of trazos) {
+      const p = t.map(([x, y]) => [x * w, y * h]);
+      if (p.length === 1) { g.beginPath(); g.arc(p[0][0], p[0][1], 1.8, 0, 6.28); g.fill(); continue; }
+      g.beginPath(); g.moveTo(...p[0]);
+      for (let i = 1; i < p.length - 1; i++) g.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2);
+      g.lineTo(...p[p.length - 1]); g.stroke();
+    }
+  }
+  function borrarFirma() { trazos = []; largo = 0; $('b-firmar').disabled = true; $('firma-caja').classList.remove('escrita'); dibujarFirma(); }
+  const puntoFirma = e => { const r = lienzo.getBoundingClientRect(); return [+((e.clientX - r.left) / r.width).toFixed(3), +((e.clientY - r.top) / r.height).toFixed(3)]; };
+  let firmando = false;
+  lienzo.onpointerdown = e => { firmando = true; lienzo.setPointerCapture(e.pointerId); trazos.push([puntoFirma(e)]); $('firma-caja').classList.add('escrita'); dibujarFirma(); };
+  lienzo.onpointermove = e => {
+    if (!firmando) return;
+    const t = trazos[trazos.length - 1], p = puntoFirma(e), a = t[t.length - 1], d = Math.hypot(p[0] - a[0], (p[1] - a[1]) * .4);
+    if (d < .004) return;
+    t.push(p); largo += d; dibujarFirma();
+    if (largo > .25) $('b-firmar').disabled = false; // un toque suelto no vale como firma
+  };
+  lienzo.onpointerup = lienzo.onpointercancel = () => { firmando = false; };
+  $('b-borrar').onclick = () => { SFX.papel(); borrarFirma(); };
+  // Pide la firma; al firmar cae el sello.
+  function pedirFirma(texto, alSellar) {
+    $('encargo-b').hidden = true; $('firma-b').hidden = false;
+    $('encargo-t').textContent = texto;
+    $('firma-caja').classList.add('v'); borrarFirma(); SFX.papel();
+    setTimeout(() => $('firma-b').scrollIntoView({behavior: calma ? 'auto' : 'smooth', block: 'end'}), 550);
+    $('b-firmar').onclick = async () => {
+      despertar(); $('b-firmar').onclick = null;
+      $('firma-b').hidden = true; $('encargo-t').textContent = '';
+      $('firma-caja').classList.add('hecha'); estado.firma = trazos; guardar();
+      SFX.tecla(); await espera(500);
+      $('contrato').scrollIntoView({behavior: calma ? 'auto' : 'smooth', block: 'center'}); await espera(450);
+      sellar(alSellar);
+    };
+  }
   async function sellar(msg) {
-    $('encargo-b').hidden = true;
     $('aceptado').classList.add('v'); await espera(330);
     SFX.golpe(); $('contrato').classList.add('tiembla'); rafaga(...centro($('aceptado')), 50, 6);
     await espera(450); $('contrato').classList.remove('tiembla');
@@ -587,7 +643,7 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
     $('encargo-t').textContent = msg;
     await espera(2200); ver('reglas');
   }
-  $('b-acepto').onclick = () => { despertar(); sellar('Sabía que dirías que sí.'); };
+  $('b-acepto').onclick = () => { despertar(); pedirFirma('Entonces, firma. Aquí las cosas se hacen bien.', 'Sabía que dirías que sí.'); };
   $('b-pensar').onclick = async () => {
     despertar();
     const textos = ['¿Seguro?', 'Venga ya…'];
@@ -604,7 +660,7 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
       const c = document.createElement('div'); c.className = 'cuenta'; c.innerHTML = '<span>' + n + '</span>';
       document.body.appendChild(c); SFX.metal(); await espera(1000); c.remove();
     }
-    sellar('Lo tomaré como un sí.');
+    pedirFirma('Lo tomaré como un sí. Pero necesito tu firma.', 'Ya no hay vuelta atrás.');
   };
 
   /* 4. Reglas */

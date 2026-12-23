@@ -1,5 +1,6 @@
 // Montar la llave con los fragmentos y meterla en el candado deslizando el dedo.
-// Uso: await Llave(caja, {piezas: 3, rom: 'I', aviso(txt) {}, sonido: {coger() {}, encaja() {}, entra() {}, abre() {}}, chispas(x, y, n) {}})
+// Con abreBimbo la llave solo entra: la vuelta la da Bimbo en el vídeo.
+// Uso: await Llave(caja, {piezas: 3, rom: 'I', abreBimbo: true, aviso(txt) {}, sonido: {coger() {}, encaja() {}, entra() {}, abre() {}}, chispas(x, y, n) {}})
 window.Llave = (caja, op) => new Promise(acabar => {
   const n = op.piezas, s = op.sonido;
   // Llave en vertical: dientes arriba, anilla abajo. Medidas en unidades del dibujo (100 x 250).
@@ -70,6 +71,7 @@ window.Llave = (caja, op) => new Promise(acabar => {
     async function gira() {
       const pausa = ms => new Promise(r => setTimeout(r, ms));
       pinta(); ll.classList.add('dentro'); op.aviso(''); s.entra(); await pausa(500);
+      if (op.abreBimbo) { await pausa(300); acabar(); return; } // el giro y la apertura van en el vídeo
       ll.classList.add('girada'); s.entra(); await pausa(750);
       cand.classList.add('abierto-ya'); s.abre();
       const r = cand.getBoundingClientRect(); op.chispas(r.left + r.width / 2, r.top + r.height / 2, 120);
