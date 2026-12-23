@@ -1,0 +1,2 @@
+Teclas, espacio y retorno de carro: grabaciones de una máquina de escribir antigua del perfil "typewriter" (autor: Mechvibes Community) incluido en Keyboard Sounds (github.com/nathan-fiscaletti/keyboardsounds, licencia GPL-3.0).
+Timbre: extraído del proyecto selectric-mode (github.com/rbanffy/selectric-mode); según su README procede de grabaciones de "knufds" (freesound.org/people/knufds/sounds/345955/) y Joe Heyming, con licencia Creative Commons.

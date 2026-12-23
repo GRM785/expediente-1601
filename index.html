@@ -2,12 +2,708 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
-<title>En preparación</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seis llaves</title>
+<meta name="theme-color" content="#1c070b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Seis llaves">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Special+Elite&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1c070b;color:#e9d9b8;font:1.25rem Georgia,serif}
+:root{color-scheme:dark;--bg:#1c070b;--bg2:#4a121c;--brass:#e3b04b;--brass2:#a8721f;--brass3:#f7dc93;--paper:#f2e4c6;--ink:#2a1a12;--txt:#f6ead6;--dim:#cdb89a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(130% 75% at 50% 8%,var(--bg2),var(--bg) 62%) fixed;background-color:var(--bg);color:var(--txt);font:17px/1.55 "EB Garamond",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#polvo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.vela{position:fixed;inset:-20% -20% auto;height:80%;background:radial-gradient(50% 50% at 50% 40%,#ffb34733,transparent 70%);pointer-events:none;z-index:0;animation:vela 3.2s infinite}
+@keyframes vela{0%,100%{opacity:.9}12%{opacity:.7}20%{opacity:1}43%{opacity:.78}57%{opacity:.95}71%{opacity:.82}88%{opacity:1}}
+.grano{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vinheta{position:fixed;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 120px 40px #000c}
+main{position:relative;z-index:3;min-height:100%;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 26px)}
+section{width:100%;max-width:460px;display:none;flex-direction:column;align-items:center;flex:1;text-align:center}
+section.on{display:flex}
+section.entra{animation:entra 1s cubic-bezier(.2,.7,.2,1) both}
+section.sale{animation:sale .6s ease both}
+@keyframes entra{from{opacity:0;filter:blur(8px);transform:scale(1.03)}to{opacity:1;filter:none;transform:none}}
+@keyframes sale{to{opacity:0;filter:blur(6px);transform:scale(.97)}}
+h1,h2{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-weight:700;line-height:1.08;margin:.15em 0 .45em;background:linear-gradient(100deg,var(--brass2) 0%,var(--brass3) 35%,var(--brass) 50%,var(--brass3) 65%,var(--brass2) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 6s linear infinite;filter:drop-shadow(0 2px 8px #0009)}
+@keyframes brillo{from{background-position:120% 0}to{background-position:-120% 0}}
+h2{font-size:clamp(27px,8vw,36px)}
+p{margin:0 0 1em}
+.small{font-size:15px;color:var(--dim)}
+button{font:700 17px/1.2 Cinzel,Georgia,serif;letter-spacing:.03em;color:#2a0c12;background:linear-gradient(#f5d27f,var(--brass) 45%,var(--brass2));border:0;border-radius:14px;padding:15px 28px;min-height:50px;cursor:pointer;box-shadow:0 2px 0 #6e4814,0 10px 24px #000a,inset 0 1px 0 #fff6;position:relative;overflow:hidden;transition:transform .15s}
+button::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff8 50%,transparent 70%);transform:translateX(-120%);animation:reflejo 3.5s ease-in-out infinite}
+@keyframes reflejo{60%,100%{transform:translateX(120%)}}
+button:active{transform:translateY(2px) scale(.98)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.ghost{background:#0003;color:var(--brass3);box-shadow:none;border:1.5px solid var(--brass2)}
+button.ghost::after,button.link::after{display:none}
+button.link{background:none;border:0;box-shadow:none;color:var(--dim);font:16px "EB Garamond",Georgia,serif;text-decoration:underline;text-underline-offset:3px;padding:10px;min-height:44px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding-top:22px}
+.tarde{opacity:0;animation:aparece .8s ease forwards}
+@keyframes aparece{to{opacity:1}}
+#sonido{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;z-index:60;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:#0005;border:1px solid #e3b04b55;box-shadow:none;color:var(--brass3);display:grid;place-items:center}
+#sonido::after{display:none}
+#sonido svg{width:22px;height:22px}
+
+/* 1. Aviso y sobre */
+#aviso{justify-content:center}
+#instalar h2,#reglas h2{padding:0 46px}
+.noti.fuera{opacity:0!important;transform:translateY(-30px)!important;transition:.6s}
+.noti{width:100%;max-width:360px;display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;text-align:left;background:#ffffff1c;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #ffffff22;border-radius:20px;padding:12px 14px;margin-bottom:34px;animation:noti 1s .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes noti{from{transform:translateY(-140%);opacity:0}to{transform:none;opacity:1}}
+.noti img{width:40px;height:40px;border-radius:10px}
+.noti b{font:600 13px/1.2 -apple-system,system-ui,sans-serif;color:#fff}
+.noti span{display:block;font:14px/1.3 -apple-system,system-ui,sans-serif;color:#fffd}
+.noti small{float:right;font:12px -apple-system,system-ui,sans-serif;color:#fff9}
+.escena{perspective:1000px;width:min(80vw,330px);margin:6px auto 10px;animation:flota 4s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-8px) rotate(-1deg)}}
+.sobre{position:relative;width:100%;aspect-ratio:1.5;filter:drop-shadow(0 22px 30px #000c)}
+.sobre .fondo{position:absolute;inset:0;border-radius:8px;background:linear-gradient(160deg,#e9d6b0,#cdb284)}
+.sobre .carta-in{position:absolute;left:7%;right:7%;top:8%;height:86%;background:var(--paper);border-radius:4px;transition:transform 1.1s cubic-bezier(.3,.8,.3,1);padding:12% 10%;font:13px/1.6 "Special Elite",monospace;color:#2a1a1299;text-align:left;overflow:hidden;z-index:1}
+.sobre .carta-in i{display:block;height:6px;margin:8px 0;background:#2a1a121f;border-radius:3px}
+.sobre .bolsillo{position:absolute;inset:0;border-radius:8px;background:linear-gradient(170deg,#f3e3c2,#dcc396);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
+.sobre .bolsillo::after{content:"Para Lucía";position:absolute;left:0;right:0;bottom:3%;font:36px "Mrs Saint Delafield",cursive;color:#3b2417}
+.sobre .solapa{position:absolute;left:0;right:0;top:0;height:60%;transform-origin:top;transition:transform .9s cubic-bezier(.5,0,.3,1);transform-style:preserve-3d;z-index:3}
+.sobre .solapa::before,.sobre .solapa::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sobre .solapa::before{background:linear-gradient(180deg,#e7d2a8,#d4b987)}
+.sobre .solapa::after{background:#c9ad7c;transform:rotateX(180deg)}
+.sobre.abierto .solapa{transform:rotateX(178deg);z-index:0}
+.sobre.abierto .carta-in{transform:translateY(-62%)}
+.lacre{position:absolute;left:50%;top:53%;width:23%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:5;cursor:pointer;border:0;padding:0;background:none;box-shadow:none;min-height:0;border-radius:50%;overflow:visible;animation:late 1.8s ease-in-out infinite}
+.lacre::after{display:none}
+@keyframes late{50%{transform:translate(-50%,-50%) scale(1.07);filter:drop-shadow(0 0 14px #ff6a5a88)}}
+.lacre .mitad{position:absolute;inset:0;transition:transform .9s cubic-bezier(.3,.6,.4,1),opacity .9s}
+.lacre .mitad svg{width:100%;height:100%;display:block}
+.lacre .izq{clip-path:polygon(0 0,52% 0,46% 30%,56% 50%,44% 72%,50% 100%,0 100%)}
+.lacre .der{clip-path:polygon(52% 0,100% 0,100% 100%,50% 100%,44% 72%,56% 50%,46% 30%)}
+.lacre.roto{animation:none}
+.lacre.roto .izq{transform:translate(-70%,120%) rotate(-50deg);opacity:0}
+.lacre.roto .der{transform:translate(70%,130%) rotate(60deg);opacity:0}
+.pista-toque{font:15px "Special Elite",monospace;color:var(--dim);margin-top:22px;animation:parpadeo 2s infinite}
+@keyframes parpadeo{50%{opacity:.35}}
+
+/* 2. Carta */
+.papel{position:relative;width:100%;text-align:left;background:var(--paper);color:var(--ink);border-radius:3px;padding:30px 22px 30px;font:16.5px/1.7 "Special Elite","Courier New",monospace;box-shadow:0 24px 50px #000d,0 0 0 1px #0001;transform:rotate(-.6deg);background-image:radial-gradient(120% 90% at 50% 40%,transparent 60%,#8a64302e),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");min-height:62vh}
+.papel p{margin:0 0 .9em;min-height:1.7em}
+.cursor{display:inline-block;width:.55em;height:1.1em;background:var(--ink);vertical-align:-2px;animation:cursor .8s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
+.firma{font:44px/1 "Mrs Saint Delafield",cursive;color:#2c2a63;text-align:right;margin:8px 0 6px;clip-path:inset(0 100% 0 0);transition:clip-path 2.2s ease}
+.firma.v{clip-path:inset(0 0 0 0)}
+.sello6{position:absolute;right:16px;bottom:-28px;width:78px;height:78px;opacity:0;transform:scale(2.4) rotate(-30deg)}
+.sello6.v{animation:estampa .45s cubic-bezier(.5,0,.6,1.6) forwards}
+@keyframes estampa{to{opacity:1;transform:scale(1) rotate(-12deg)}}
+.saltar{font:14px "Special Elite",monospace;color:var(--dim);margin-top:30px}
+
+/* 3. Encargo */
+#encargo{justify-content:center}
+.contrato{position:relative;width:100%;background:var(--paper);color:var(--ink);padding:24px 22px 26px;border-radius:3px;text-align:left;font:15.5px/1.6 "Special Elite",monospace;box-shadow:0 20px 44px #000d;transform:rotate(.7deg);background-image:radial-gradient(120% 90% at 50% 40%,transparent 60%,#8a64302e)}
+.contrato h3{font:700 20px/1.2 Cinzel,serif;text-align:center;margin:0 0 4px;letter-spacing:.06em}
+.contrato .num{text-align:center;font-size:13px;margin-bottom:14px;color:#2a1a12aa}
+.contrato dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.contrato dt{color:#2a1a12aa}
+.contrato dd{margin:0}
+.contrato .linea{margin-top:18px;border-top:1.5px dashed #2a1a1266;padding-top:6px;font-size:13px;color:#2a1a12aa}
+.aceptado{position:absolute;left:50%;top:52%;font:700 38px/1 Cinzel,serif;letter-spacing:.08em;color:#b0141f;border:5px double #b0141f;padding:8px 14px;border-radius:8px;transform:translate(-50%,-50%) rotate(-14deg) scale(3);opacity:0;mix-blend-mode:multiply;pointer-events:none}
+.aceptado.v{animation:sellar .35s cubic-bezier(.6,0,.8,1.4) forwards}
+@keyframes sellar{to{opacity:.85;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}}
+.tiembla{animation:tiembla .4s}
+@keyframes tiembla{20%{transform:translate(-6px,4px)}40%{transform:translate(5px,-5px)}60%{transform:translate(-4px,3px)}80%{transform:translate(3px,-2px)}}
+#encargo .row{position:relative;min-height:120px;width:100%}
+#b-pensar{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.cuenta{position:fixed;inset:0;display:grid;place-items:center;font:700 160px/1 "Cinzel Decorative",serif;color:var(--brass3);z-index:40;pointer-events:none;text-shadow:0 0 40px #e3b04b88}
+.cuenta span{animation:zoom 1s ease-out both}
+@keyframes zoom{from{transform:scale(2.2);opacity:0}30%{opacity:1}to{transform:scale(.7);opacity:0}}
+#encargo-t{font-style:italic;font-size:19px;min-height:1.6em;margin-top:22px}
+
+/* 4. Reglas */
+ol.reglas{list-style:none;padding:0;margin:0;display:grid;gap:12px;width:100%;text-align:left}
+ol.reglas li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;background:linear-gradient(135deg,#ffffff12,#ffffff05);border:1px solid #e3b04b40;border-radius:16px;padding:14px;opacity:0;transform:translateX(-24px)}
+ol.reglas li.v{animation:regla .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes regla{to{opacity:1;transform:none}}
+ol.reglas li.v svg{animation:gira .9s .2s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes gira{from{transform:rotate(-120deg) scale(.4);opacity:0}}
+ol.reglas svg{width:40px;height:40px}
+
+.narrador{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:end;width:100%;margin:0 0 16px;text-align:left}
+.narrador img{width:110px;height:auto;filter:drop-shadow(0 10px 14px #000b);transform-origin:50% 100%;animation:respira 3.6s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.03) rotate(-1.5deg)}}
+.bocadillo{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;padding:12px 14px;font:15.5px/1.45 "Special Elite",monospace;box-shadow:0 10px 24px #000a;margin-bottom:34px;opacity:0;transform:scale(.8);transform-origin:0 100%;animation:bocadillo .5s .5s cubic-bezier(.3,1.5,.5,1) forwards}
+.bocadillo::before{content:"";position:absolute;left:-9px;bottom:16px;border:10px solid transparent;border-right-color:var(--paper);border-left:0}
+@keyframes bocadillo{to{opacity:1;transform:none}}
+.bocadillo b{font:700 13px Cinzel,serif;display:block;color:#7a1220;margin-bottom:2px}
+/* 5. Instalar */
+.movil{width:150px;height:190px;margin:4px auto 18px;border-radius:26px 26px 0 0;border:5px solid #333;border-bottom:0;background:linear-gradient(#2a2a30,#121216);overflow:hidden;box-shadow:0 18px 40px #000b}
+.movil .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:26px 12px}
+.movil .apps i{aspect-ratio:1;border-radius:7px;background:#ffffff22}
+.movil .apps img{width:100%;border-radius:7px;animation:nueva 2.4s ease-in-out infinite}
+@keyframes nueva{50%{transform:scale(1.15);box-shadow:0 0 16px 4px #e3b04baa}}
+ol.pasos{padding:0;list-style:none;counter-reset:p;display:grid;gap:12px;width:100%;margin:0;text-align:left}
+ol.pasos li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center}
+ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;background:linear-gradient(#f5d27f,var(--brass2));width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.ico{display:inline-block;vertical-align:-4px;width:20px;height:20px}
+
+/* 6. Cofre */
+#cofre{justify-content:center}
+.cofre-wrap{position:relative;width:100%;max-width:400px;margin:4px auto 8px}
+.cofre-wrap.cae{animation:cae 1.1s cubic-bezier(.3,0,.6,1) both}
+@keyframes cae{0%{transform:translateY(-70vh) rotate(-4deg);opacity:0}55%{transform:translateY(0) rotate(0);opacity:1}68%{transform:translateY(-14px)}80%{transform:none}90%{transform:translateY(-4px)}100%{transform:none}}
+.cofre-wrap>svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 30px #000d)}
+.candados{position:absolute;left:17%;right:17%;top:41%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 14%}
+.candado{background:none;border:0;box-shadow:none;padding:0;min-height:0;border-radius:0;overflow:visible;transform-origin:50% 4%;animation:balanceo 3.4s ease-in-out infinite;color:inherit;font:inherit}
+.candado::after{display:none}
+.candado svg{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 4px #000b)}
+@keyframes balanceo{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+.candado.sacude{animation:sacude .5s}
+@keyframes sacude{20%{transform:rotate(-14deg)}40%{transform:rotate(11deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}}
+.globo{position:absolute;left:50%;transform:translateX(-50%);top:26%;background:#120407ee;border:1px solid var(--brass2);color:var(--brass3);padding:8px 14px;border-radius:10px;font:16px "EB Garamond",serif;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;z-index:4}
+.globo.v{opacity:1}
+.reloj{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:10px 0 4px}
+.unidad{display:flex;flex-direction:column;align-items:center;gap:4px}
+.unidad small{font:13px Cinzel,serif;color:var(--dim);letter-spacing:.04em}
+.digitos{display:flex;gap:3px}
+.dig{width:30px;height:46px;perspective:200px;position:relative}
+.dig b{position:absolute;inset:0;display:grid;place-items:center;font:700 28px/1 Cinzel,serif;color:var(--brass3);background:linear-gradient(#3a1219 0 49%,#140508 49% 51%,#2c0d13 51%);border-radius:6px;box-shadow:0 4px 10px #000a,inset 0 1px 0 #ffffff14}
+.dig b.flip{animation:flip .5s ease-out}
+@keyframes flip{from{transform:rotateX(90deg);filter:brightness(1.8)}to{transform:none}}
+.sep{font:700 24px Cinzel,serif;color:var(--brass2);padding-top:9px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tarde,ol.reglas li,.sello6,.noti{opacity:1!important;transform:none!important}.firma{clip-path:none!important}}
 </style>
+<link rel="stylesheet" href="caso.css">
 </head>
-<body><p>Página en preparación.</p></body>
+<body>
+<div class="vela"></div>
+<canvas id="polvo"></canvas>
+<div class="vinheta"></div>
+<div class="grano"></div>
+<button id="sonido" aria-label="Sonido"></button>
+<main>
+
+<!-- 1. Aviso -->
+<section id="aviso">
+  <div class="noti"><img src="icon-192.png" alt=""><div><small>ahora</small><b>Remitente desconocido</b><span>Tengo algo que es tuyo. Ábrelo cuando estés a solas.</span></div></div>
+  <div class="escena">
+    <div class="sobre" id="sobre">
+      <div class="fondo"></div>
+      <div class="carta-in">Lucía:<i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><i style="width:70%"></i></div>
+      <div class="bolsillo"></div>
+      <div class="solapa"></div>
+      <button class="lacre" id="lacre" aria-label="Romper el lacre y abrir el sobre"><div class="mitad izq"></div><div class="mitad der"></div></button>
+    </div>
+  </div>
+  <p class="pista-toque" id="pista-toque">Toca el sello para abrirlo</p>
+  <button class="link" id="b-ya" hidden>Ya leí la carta: ir al cofre</button>
+</section>
+
+<!-- 2. Carta -->
+<section id="carta">
+  <div class="papel" id="papel">
+    <div id="texto"></div>
+    <div class="firma" id="firma">Alguien que te conoce muy bien</div>
+    <svg class="sello6" id="sello6" viewBox="0 0 100 100" aria-hidden="true"></svg>
+  </div>
+  <p class="saltar" id="saltar">Toca la carta para leer más rápido</p>
+  <div class="row" id="carta-b" hidden><button id="b-seguir">Continuar</button></div>
+</section>
+
+<!-- 3. Encargo -->
+<section id="encargo">
+  <h2>¿Aceptas el encargo?</h2>
+  <div class="contrato" id="contrato">
+    <h3>Encargo confidencial</h3>
+    <div class="num">Expediente nº 16-01</div>
+    <dl>
+      <dt>Destinataria</dt><dd>Lucía</dd>
+      <dt>Misión</dt><dd>Abrir los seis candados del cofre</dd>
+      <dt>Herramientas</dt><dd>Memoria, ingenio y un cómplice</dd>
+      <dt>Plazo</dt><dd>16 de enero de 2027</dd>
+      <dt>Recompensa</dt><dd>Lo que haya dentro del cofre</dd>
+    </dl>
+    <div class="linea">Firma de la destinataria</div>
+    <div class="aceptado" id="aceptado">Aceptado</div>
+  </div>
+  <p id="encargo-t"></p>
+  <div class="row" id="encargo-b">
+    <button id="b-acepto">Acepto</button>
+    <button id="b-pensar" class="ghost">Necesito pensarlo</button>
+  </div>
+</section>
+
+<!-- 4. Reglas -->
+<section id="reglas">
+  <h2>Las reglas del cofre</h2>
+  <ol class="reglas" id="lista-reglas"></ol>
+  <div class="row"><button id="b-reglas" class="tarde" style="animation-delay:1.8s">Entendido</button></div>
+</section>
+
+<!-- 5. Instalar -->
+<section id="instalar">
+  <h2>Guarda el cofre</h2>
+  <div class="movil" aria-hidden="true"><div class="apps"><i></i><i></i><i></i><i></i><i></i><i></i><img src="icon-192.png" alt=""><i></i></div></div>
+  <ol class="pasos">
+    <li><span>Si lo has abierto desde WhatsApp, ábrelo antes en <b>Safari</b>.</span></li>
+    <li><span>Toca compartir <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> (si no lo ves, toca antes <b>···</b>).</span></li>
+    <li><span>Elige <b>Añadir a pantalla de inicio</b> y luego <b>Añadir</b>.</span></li>
+    <li><span>A partir de ahora, abre el cofre desde su icono.</span></li>
+  </ol>
+  <div class="row">
+    <button id="b-instalado">Hecho</button>
+    <button id="b-luego" class="ghost">Más tarde</button>
+  </div>
+</section>
+
+<!-- 6. Cofre -->
+<section id="cofre">
+  <h2>El cofre</h2>
+  <div class="cofre-wrap" id="cofre-wrap">
+    <svg viewBox="0 0 400 330" aria-label="Cofre de madera cerrado con seis candados">
+      <defs>
+        <filter id="vetas" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.22" numOctaves="3" seed="7"/>
+          <feColorMatrix values="0 0 0 0 .2  0 0 0 0 .08  0 0 0 0 .03  0 0 0 1.1 -.2"/>
+        </filter>
+        <linearGradient id="madera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3a1f"/><stop offset="1" stop-color="#4a1e10"/></linearGradient>
+        <linearGradient id="laton" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc93"/><stop offset=".35" stop-color="#d9a441"/><stop offset=".7" stop-color="#a8721f"/><stop offset="1" stop-color="#e3b04b"/></linearGradient>
+        <linearGradient id="sombraTapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+        <radialGradient id="luz" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+        <clipPath id="clipTapa"><path d="M24 128 V92 Q24 30 200 30 Q376 30 376 92 V128 Z"/></clipPath>
+        <clipPath id="clipCuerpo"><rect x="24" y="128" width="352" height="182" rx="6"/></clipPath>
+      </defs>
+      <ellipse cx="200" cy="318" rx="180" ry="12" fill="#000" opacity=".5"/>
+      <g clip-path="url(#clipTapa)">
+        <rect x="0" y="20" width="400" height="120" fill="url(#madera)"/>
+        <rect x="0" y="20" width="400" height="120" filter="url(#vetas)"/>
+        <path d="M24 70 H376 M24 100 H376" stroke="#2a0e06" stroke-width="2" opacity=".6"/>
+        <rect x="66" y="20" width="22" height="120" fill="url(#laton)"/>
+        <rect x="312" y="20" width="22" height="120" fill="url(#laton)"/>
+        <rect x="0" y="20" width="400" height="120" fill="url(#sombraTapa)"/>
+      </g>
+      <path d="M24 128 V92 Q24 30 200 30 Q376 30 376 92 V128" fill="none" stroke="url(#laton)" stroke-width="7"/>
+      <rect x="150" y="62" width="100" height="40" rx="6" fill="url(#laton)" stroke="#6e4814" stroke-width="1.5"/>
+      <text x="200" y="89" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="20" fill="#4a2a08">16 · 01</text>
+      <g clip-path="url(#clipCuerpo)">
+        <rect x="24" y="128" width="352" height="182" fill="url(#madera)"/>
+        <rect x="24" y="128" width="352" height="182" filter="url(#vetas)"/>
+        <path d="M24 188 H376 M24 248 H376" stroke="#2a0e06" stroke-width="2.5" opacity=".6"/>
+        <rect x="24" y="128" width="352" height="182" fill="url(#luz)"/>
+        <rect x="66" y="128" width="22" height="182" fill="url(#laton)" opacity=".95"/>
+        <rect x="312" y="128" width="22" height="182" fill="url(#laton)" opacity=".95"/>
+      </g>
+      <rect x="18" y="122" width="364" height="14" rx="4" fill="url(#laton)" stroke="#6e4814"/>
+      <rect x="18" y="298" width="364" height="14" rx="4" fill="url(#laton)" stroke="#6e4814"/>
+      <path d="M18 136 h34 l-34 34z M382 136 h-34 l34 34z M18 298 h34 l-34 -34z M382 298 h-34 l34 -34z" fill="url(#laton)" stroke="#6e4814"/>
+      <g fill="#f7dc93" stroke="#6e4814" stroke-width="1">
+        <circle cx="77" cy="145" r="3.5"/><circle cx="77" cy="290" r="3.5"/><circle cx="323" cy="145" r="3.5"/><circle cx="323" cy="290" r="3.5"/>
+        <circle cx="77" cy="217" r="3.5"/><circle cx="323" cy="217" r="3.5"/>
+        <circle cx="40" cy="129" r="3"/><circle cx="360" cy="129" r="3"/><circle cx="200" cy="129" r="3"/><circle cx="120" cy="129" r="3"/><circle cx="280" cy="129" r="3"/>
+      </g>
+    </svg>
+    <div class="candados" id="candados"></div>
+    <div class="globo" id="globo"></div>
+  </div>
+  <div class="narrador" id="bimbo-cofre" hidden><img src="bimbo/bimbo-lupa.png" alt="Bimbo vestido de detective"><div class="bocadillo" id="bimbo-dice"><b>Inspector Bimbo</b>Toca un candado y te diré cuándo se abre.</div></div>
+  <p class="small" id="prox-t" style="margin:6px 0 0">La primera llave aparece en</p>
+  <div class="reloj" id="reloj"></div>
+  <p class="small" id="prox-f">25 de diciembre, a las 9:00</p>
+  <div class="row" style="padding-top:4px">
+    <button class="link" id="b-releer">Releer la carta</button>
+    <button class="link" id="b-reglas2">Las reglas</button>
+    <button class="link" id="b-guardar" hidden>Guardar en el iPhone</button>
+  </div>
+</section>
+
+<!-- 7. Prueba del día -->
+<section id="caso"><div id="caso-in" style="width:100%;display:flex;flex-direction:column;align-items:center"></div></section>
+</main>
+<script src="puzle.js"></script>
+<script src="llave.js"></script>
+<script src="dias.js"></script>
+<script src="caso.js"></script>
+<script>
+{
+  /* ===== Datos ===== */
+  // 9:00 en España = 08:00 UTC en invierno.
+  const ANIOS = [
+    {anio: 2021, rom: 'I', abre: Date.UTC(2026, 11, 25, 8), txt: '25 de diciembre'},
+    {anio: 2022, rom: 'II', abre: Date.UTC(2026, 11, 28, 8), txt: '28 de diciembre'},
+    {anio: 2023, rom: 'III', abre: Date.UTC(2027, 0, 1, 8), txt: '1 de enero'},
+    {anio: 2024, rom: 'IV', abre: Date.UTC(2027, 0, 5, 8), txt: '5 de enero'},
+    {anio: 2025, rom: 'V', abre: Date.UTC(2027, 0, 9, 8), txt: '9 de enero'},
+    {anio: 2026, rom: 'VI', abre: Date.UTC(2027, 0, 12, 8), txt: '12 de enero'}
+  ];
+  const CARTA = [
+    'Lucía:',
+    'Perdona que no me presente. No puedo. Todavía no.',
+    'Llevo mucho tiempo tomando nota de todo: dónde, cuándo, qué dijiste, cómo te reíste. Mucho tiempo. Más del que imaginas.',
+    'He guardado todo eso en un cofre y lo he cerrado con seis candados. Cada llave está escondida en un recuerdo.',
+    'Dentro del cofre hay algo que es tuyo. No te diré qué es. Solo que no cabe en una caja… y que ya tiene fecha.',
+    'Tienes hasta el 16 de enero.'
+  ];
+  const REGLAS = [
+    'Cada mañana a las 9:00 se abre una prueba nueva, del 25 de diciembre al 15 de enero.',
+    'Algunas pruebas necesitan a tu cómplice: tendrás que mandarle algo a tu nen por WhatsApp. Él te dará el código.'
+  ];
+
+  /* ===== Dibujos ===== */
+  const CERA = '<path d="M50 3c9 0 12 6 20 8s14 2 18 10-1 13 3 21 7 13 2 21-12 6-16 13-5 15-14 17-14-3-22-2-13 7-20 2-3-13-8-19-14-8-15-17 7-12 6-21-6-14 0-20 13-2 20-7 11-6 18-6z" fill="url(#cera)"/><circle cx="50" cy="50" r="30" fill="none" stroke="#5c0a13" stroke-width="3" opacity=".55"/><circle cx="50" cy="50" r="27" fill="none" stroke="#f08a8a" stroke-width="1" opacity=".35"/>';
+  const GRAD_CERA = '<defs><radialGradient id="cera" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#d8404c"/><stop offset=".55" stop-color="#9d1b28"/><stop offset="1" stop-color="#5c0a13"/></radialGradient></defs>';
+  const LACRE = '<svg viewBox="0 0 100 100">' + GRAD_CERA + CERA + '<text x="50" y="62" text-anchor="middle" font-family="Cinzel Decorative, serif" font-weight="700" font-size="34" fill="#5c0a13" opacity=".8">L</text><text x="49" y="61" text-anchor="middle" font-family="Cinzel Decorative, serif" font-weight="700" font-size="34" fill="#f2a0a0" opacity=".35">L</text></svg>';
+  const SELLO6 = '<defs><radialGradient id="azul" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6fa8ff"/><stop offset=".5" stop-color="#1f5fd1"/><stop offset="1" stop-color="#0b2a6e"/></radialGradient></defs><path d="M50 90C20 68 6 52 6 33 6 18 18 8 31 8c9 0 15 5 19 12 4-7 10-12 19-12 13 0 25 10 25 25 0 19-14 35-44 57z" fill="url(#azul)"/><path d="M50 78C28 61 18 49 18 35c0-9 7-16 15-16 7 0 12 5 17 12 5-7 10-12 17-12 8 0 15 7 15 16 0 14-10 26-32 43z" fill="none" stroke="#bcd6ff" stroke-width="2" opacity=".45"/><ellipse cx="32" cy="26" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 32 26)"/>';
+  const LLAVE = '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="kl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc93"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a8721f"/></linearGradient></defs><circle cx="14" cy="24" r="9" fill="none" stroke="url(#kl)" stroke-width="4.5"/><path d="M23 24h21M36 24v8M42 24v6" stroke="url(#kl)" stroke-width="4.5" stroke-linecap="round"/></svg>';
+  const candadoSVG = (anio, i) => '<svg viewBox="0 0 80 104" aria-hidden="true"><defs><linearGradient id="ac' + i + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f7378"/><stop offset=".45" stop-color="#e4e6ea"/><stop offset="1" stop-color="#555a60"/></linearGradient><linearGradient id="cu' + i + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc93"/><stop offset=".4" stop-color="#d9a441"/><stop offset=".8" stop-color="#9c6a1c"/><stop offset="1" stop-color="#c89034"/></linearGradient></defs><path d="M22 46V28a18 18 0 0 1 36 0v18" fill="none" stroke="url(#ac' + i + ')" stroke-width="8"/><rect x="8" y="42" width="64" height="56" rx="10" fill="url(#cu' + i + ')" stroke="#6e4814" stroke-width="1.5"/><rect x="12" y="45" width="56" height="6" rx="3" fill="#fff" opacity=".28"/><text x="40" y="69" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="19" fill="#4a2a08">' + anio + '</text><circle cx="40" cy="80" r="4.5" fill="#2a0c12"/><path d="M37.5 82h5l1.5 9h-8z" fill="#2a0c12"/></svg>';
+
+  /* ===== Calendario de pruebas ===== */
+  // Para probar: window.FECHA_FALSA = Date.UTC(...) antes de este script.
+  const desfase = window.FECHA_FALSA ? window.FECHA_FALSA - Date.now() : 0;
+  const ahora = () => Date.now() + desfase;
+  const INICIO = ANIOS[0].abre, DIA = 864e5, TOTAL = 22;
+  const TRAMOS = [3, 4, 4, 4, 3, 4]; // pruebas por candado: 25-27 dic, 28-31 dic, 1-4 ene, 5-8, 9-11, 12-15 ene
+  const claveDia = i => new Date(Date.UTC(2026, 11, 25 + i)).toISOString().slice(0, 10);
+  const fechaTxt = i => new Date(Date.UTC(2026, 11, 25 + i)).toLocaleDateString('es-ES', {day: 'numeric', month: 'long', timeZone: 'UTC'});
+  const diaHoy = () => Math.min(TOTAL - 1, Math.floor((ahora() - INICIO) / DIA));
+  const tramoDe = i => { let a = 0; for (let t = 0; t < TRAMOS.length; t++) { if (i < a + TRAMOS[t]) return {t, desde: a}; a += TRAMOS[t]; } return {t: 5, desde: TOTAL - 4}; };
+
+  /* ===== Utilidades ===== */
+  const $ = id => document.getElementById(id);
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  let estado = {};
+  try { estado = JSON.parse(localStorage.getItem('seisllaves4') || '{}'); } catch (e) {}
+  // El avance se guarda en el móvil. Se deja además una copia en la caché, porque en iPhone el icono
+  // de la pantalla de inicio puede no compartir localStorage con Safari.
+  const COPIA = 'seis-llaves-avance';
+  let copiaT = 0;
+  const guardar = () => {
+    try { localStorage.setItem('seisllaves4', JSON.stringify(estado)); } catch (e) {}
+    clearTimeout(copiaT);
+    copiaT = setTimeout(() => { try { caches.open(COPIA).then(c => c.put('avance.json', new Response(JSON.stringify(estado)))).catch(() => {}); } catch (e) {} }, 300);
+  };
+  async function recuperar() {
+    if (Object.keys(estado).length) return;
+    try { const r = await (await caches.open(COPIA)).match('avance.json'); if (r) { Object.assign(estado, await r.json()); localStorage.setItem('seisllaves4', JSON.stringify(estado)); } } catch (e) {}
+  }
+  const instalada = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== Sonido sintetizado (sin archivos) ===== */
+  let ctx = null, sonidoOn = estado.sonido !== false;
+  const ICO_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg>';
+  const ICO_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  const pintarSonido = () => { $('sonido').innerHTML = sonidoOn ? ICO_ON : ICO_OFF; $('sonido').setAttribute('aria-pressed', sonidoOn); };
+  pintarSonido();
+  $('sonido').onclick = () => { sonidoOn = !sonidoOn; estado.sonido = sonidoOn; guardar(); pintarSonido(); despertar(); volumenMusica(); };
+  // En iPhone, que suene aunque el móvil esté en silencio.
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  // La música arranca con el primer toque en cualquier sitio.
+  addEventListener('pointerdown', () => despertar(), {once: true});
+  function despertar() {
+    try {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      cargar(); arrancarMusica();
+    } catch (e) { ctx = null; }
+  }
+  const listo = () => ctx && sonidoOn;
+  // Grabaciones reales de máquina de escribir (ver sonidos/CREDITOS.txt).
+  const buffers = {};
+  let cargado = false;
+  function cargar() {
+    if (cargado || !ctx) return; cargado = true;
+    ['tecla', 'tecla2', 'espacio', 'retorno', 'timbre'].forEach(n => fetch('sonidos/' + n + '.wav').then(r => r.arrayBuffer())
+      .then(b => new Promise((ok, mal) => ctx.decodeAudioData(b, ok, mal))).then(a => { buffers[n] = a; }).catch(() => {}));
+  }
+  // Música de fondo en bucle (sonidos/musica.mp3, compuesta por código).
+  let musica = null, musicaGain = null;
+  function arrancarMusica() {
+    if (!ctx || musica) return;
+    musica = 'cargando';
+    fetch('sonidos/musica.mp3').then(r => r.arrayBuffer()).then(b => new Promise((ok, mal) => ctx.decodeAudioData(b, ok, mal))).then(a => {
+      const s = ctx.createBufferSource(); s.buffer = a; s.loop = true;
+      musicaGain = ctx.createGain(); musicaGain.gain.value = 0.0001;
+      s.connect(musicaGain).connect(ctx.destination); s.start();
+      musica = s; volumenMusica();
+    }).catch(() => { musica = null; });
+  }
+  function volumenMusica() {
+    if (!musicaGain) return;
+    const t = ctx.currentTime; musicaGain.gain.cancelScheduledValues(t);
+    musicaGain.gain.setValueAtTime(Math.max(0.0001, musicaGain.gain.value), t);
+    musicaGain.gain.exponentialRampToValueAtTime(sonidoOn ? 0.32 : 0.0001, t + 2.5);
+  }
+  function muestra(n, vel, vol) {
+    if (!listo()) return true;
+    if (!buffers[n]) return false;
+    const s = ctx.createBufferSource(); s.buffer = buffers[n]; s.playbackRate.value = vel;
+    const g = ctx.createGain(); g.gain.value = vol;
+    s.connect(g).connect(ctx.destination); s.start();
+    return true;
+  }
+  // Reproduce una voz grabada y espera a que termine. Devuelve false si no se puede oír.
+  async function voz(url) {
+    if (!listo()) return false;
+    try {
+      const b = await (await fetch(url)).arrayBuffer();
+      const a = await new Promise((ok, mal) => ctx.decodeAudioData(b, ok, mal));
+      const s = ctx.createBufferSource(); s.buffer = a; s.connect(ctx.destination);
+      s.start(); await espera(a.duration * 1000 + 250); return true;
+    } catch (e) { return false; }
+  }
+  function ruido(dur, filtro, f, q, vol, cuando = 0) {
+    if (!listo()) return;
+    const t = ctx.currentTime + cuando, n = Math.floor(ctx.sampleRate * dur);
+    const b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    const s = ctx.createBufferSource(); s.buffer = b;
+    const fl = ctx.createBiquadFilter(); fl.type = filtro; fl.frequency.value = f; fl.Q.value = q;
+    const g = ctx.createGain(); g.gain.value = vol;
+    s.connect(fl).connect(g).connect(ctx.destination); s.start(t);
+  }
+  function tono(f, dur, vol, tipo = 'sine', cuando = 0, fFin) {
+    if (!listo()) return;
+    const t = ctx.currentTime + cuando;
+    const o = ctx.createOscillator(); o.type = tipo; o.frequency.setValueAtTime(f, t);
+    if (fFin) o.frequency.exponentialRampToValueAtTime(fFin, t + dur);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  const SFX = {
+    tecla: () => muestra(Math.random() < 0.5 ? 'tecla' : 'tecla2', 0.94 + Math.random() * 0.12, 0.6 + Math.random() * 0.3) || ruido(0.035, 'bandpass', 2400, 1.5, 0.5),
+    espacio: () => muestra('espacio', 0.95 + Math.random() * 0.1, 0.9),
+    linea: () => { muestra('timbre', 1, 0.45); setTimeout(() => muestra('retorno', 1, 0.8), 220); },
+    timbre: () => muestra('timbre', 1, 0.7) || tono(2093, 1.2, 0.18),
+    crujido: () => { for (let i = 0; i < 5; i++) ruido(0.05, 'highpass', 2500, 0.7, 0.6, i * 0.04 + Math.random() * 0.03); },
+    papel: () => ruido(0.6, 'bandpass', 4000, 0.4, 0.25),
+    golpe: () => { tono(110, 0.35, 0.6, 'sine', 0, 40); ruido(0.2, 'lowpass', 500, 0.7, 0.8); },
+    metal: () => { tono(620, 0.25, 0.15, 'triangle'); tono(1310, 0.18, 0.07, 'triangle', 0.01); ruido(0.08, 'bandpass', 3000, 3, 0.3); },
+    magia: () => [1318.5, 1568, 1975.5, 2637, 3136].forEach((f, i) => tono(f, 1.4, 0.07, 'sine', i * 0.09)),
+    tic: () => tono(1600, 0.03, 0.05, 'square'),
+    ring: () => { for (let k = 0; k < 2; k++) { tono(880, 0.35, 0.12, 'sine', k * 0.45); tono(1046.5, 0.35, 0.08, 'sine', k * 0.45); } },
+    colgar: () => { tono(480, 0.18, 0.12, 'sine'); tono(480, 0.18, 0.12, 'sine', 0.3); tono(480, 0.18, 0.12, 'sine', 0.6); },
+    paso: () => { tono(95, 0.14, 0.35, 'sine', 0, 55); ruido(0.08, 'lowpass', 700, 0.7, 0.35); }
+  };
+
+  /* ===== Polvo dorado y chispas ===== */
+  const cv = $('polvo'), g2 = cv.getContext('2d');
+  let W = 0, H = 0, motas = [], chispas = [];
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  function medir() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; g2.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  medir(); addEventListener('resize', medir);
+  for (let i = 0; i < 70; i++) motas.push({x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + 0.3, v: Math.random() * 0.25 + 0.05, f: Math.random() * 6.28, a: Math.random() * 0.6 + 0.2});
+  function rafaga(x, y, n = 40, fuerza = 5) {
+    if (calma) return;
+    for (let i = 0; i < n; i++) { const ang = Math.random() * 6.28, v = Math.random() * fuerza + 1; chispas.push({x, y, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v - 2, r: Math.random() * 2.4 + 0.6, vida: 1}); }
+  }
+  const centro = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  function pintar(t) {
+    g2.clearRect(0, 0, W, H);
+    for (const m of motas) {
+      if (!calma) { m.y -= m.v; m.x += Math.sin(t / 2000 + m.f) * 0.15; if (m.y < -5) { m.y = H + 5; m.x = Math.random() * W; } }
+      const a = m.a * (0.55 + 0.45 * Math.sin(t / 700 + m.f * 3));
+      g2.fillStyle = 'rgba(247,214,140,' + a + ')'; g2.beginPath(); g2.arc(m.x, m.y, m.r, 0, 6.28); g2.fill();
+    }
+    chispas = chispas.filter(c => c.vida > 0);
+    g2.shadowColor = '#ffcf6a'; g2.shadowBlur = 8;
+    for (const c of chispas) {
+      c.x += c.vx; c.y += c.vy; c.vy += 0.12; c.vx *= 0.98; c.vida -= 0.014;
+      g2.fillStyle = 'rgba(255,' + (190 + Math.random() * 60 | 0) + ',110,' + Math.max(0, c.vida) + ')';
+      g2.beginPath(); g2.arc(c.x, c.y, c.r * Math.max(0, c.vida) + 0.3, 0, 6.28); g2.fill();
+    }
+    g2.shadowBlur = 0;
+    requestAnimationFrame(pintar);
+  }
+  requestAnimationFrame(pintar);
+
+  /* ===== Escenas ===== */
+  let actual = null;
+  async function ver(id) {
+    const viejo = actual && $(actual);
+    if (viejo) { viejo.classList.add('sale'); await espera(550); viejo.classList.remove('on', 'sale', 'entra'); }
+    actual = id;
+    const s = $(id); s.classList.add('on', 'entra'); scrollTo(0, 0);
+    ({carta, encargo, reglas, cofre, caso: () => window.Caso.jugar(casoK, () => ver('cofre'))}[id] || (() => {}))();
+  }
+
+  /* 1. Sobre */
+  document.querySelectorAll('.lacre .mitad').forEach(m => m.innerHTML = LACRE);
+  let abriendo = false;
+  $('lacre').onclick = async () => {
+    if (abriendo) return; abriendo = true; despertar();
+    $('pista-toque').style.visibility = 'hidden'; document.querySelector('.noti').classList.add('fuera');
+    SFX.crujido(); rafaga(...centro($('lacre')), 30, 4);
+    $('lacre').classList.add('roto');
+    await espera(500);
+    SFX.papel(); $('sobre').classList.add('abierto');
+    await espera(900);
+    SFX.magia(); rafaga(...centro($('sobre')), 70, 7);
+    await espera(1100);
+    ver('carta');
+  };
+
+  /* 2. Carta a máquina */
+  let rapido = false, escribiendo = false;
+  async function carta() {
+    $('sello6').innerHTML = SELLO6;
+    const caja = $('texto'); caja.innerHTML = '';
+    ['firma', 'sello6'].forEach(i => $(i).classList.remove('v'));
+    $('carta-b').hidden = true; $('saltar').hidden = false;
+    rapido = !!estado.leida || calma; escribiendo = true;
+    const cursor = document.createElement('span'); cursor.className = 'cursor';
+    for (const frase of CARTA) {
+      const p = document.createElement('p'); caja.appendChild(p); p.appendChild(cursor);
+      const txt = document.createTextNode(''); p.insertBefore(txt, cursor);
+      for (const ch of frase) {
+        txt.data += ch;
+        if (!rapido) { ch === ' ' ? SFX.espacio() : SFX.tecla(); await espera(ch === ',' ? 140 : ch === '.' || ch === ':' ? 260 : 28 + Math.random() * 38); }
+      }
+      if (!rapido) { SFX.linea(); await espera(900); }
+    }
+    cursor.remove(); escribiendo = false; estado.leida = true; guardar();
+    $('firma').classList.add('v'); await espera(rapido ? 300 : 1800);
+    $('sello6').classList.add('v'); await espera(380); SFX.golpe(); rafaga(...centro($('sello6')), 26, 4);
+    $('saltar').hidden = true; $('carta-b').hidden = false;
+  }
+  $('papel').onclick = () => { if (escribiendo) rapido = true; };
+  $('b-seguir').onclick = () => ver(estado.acepto ? 'cofre' : 'encargo');
+
+  /* 3. Encargo: los dos caminos acaban en el mismo sitio */
+  let huidas = 0;
+  function encargo() {
+    huidas = 0; $('encargo-b').hidden = false; $('encargo-t').textContent = '';
+    $('aceptado').classList.remove('v'); $('b-pensar').style.transform = ''; $('b-pensar').textContent = 'Necesito pensarlo';
+  }
+  async function sellar(msg) {
+    $('encargo-b').hidden = true;
+    $('aceptado').classList.add('v'); await espera(330);
+    SFX.golpe(); $('contrato').classList.add('tiembla'); rafaga(...centro($('aceptado')), 50, 6);
+    await espera(450); $('contrato').classList.remove('tiembla');
+    estado.acepto = true; guardar();
+    $('encargo-t').textContent = msg;
+    await espera(2200); ver('reglas');
+  }
+  $('b-acepto').onclick = () => { despertar(); sellar('Sabía que dirías que sí.'); };
+  $('b-pensar').onclick = async () => {
+    despertar();
+    const textos = ['¿Seguro?', 'Venga ya…'];
+    if (huidas < 2) {
+      SFX.tic();
+      const x = (Math.random() < 0.5 ? -1 : 1) * (40 + Math.random() * 50), y = 50 + Math.random() * 20;
+      $('b-pensar').style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + (x > 0 ? 6 : -6) + 'deg)';
+      $('b-pensar').textContent = textos[huidas++];
+      return;
+    }
+    $('encargo-b').hidden = true;
+    $('encargo-t').textContent = 'Te doy tres segundos.';
+    for (const n of [3, 2, 1]) {
+      const c = document.createElement('div'); c.className = 'cuenta'; c.innerHTML = '<span>' + n + '</span>';
+      document.body.appendChild(c); SFX.metal(); await espera(1000); c.remove();
+    }
+    sellar('Lo tomaré como un sí.');
+  };
+
+  /* 4. Reglas */
+  function reglas() {
+    $('lista-reglas').innerHTML = REGLAS.map(r => '<li>' + LLAVE + '<span>' + r + '</span></li>').join('');
+    [...$('lista-reglas').children].forEach((li, i) => setTimeout(() => { li.classList.add('v'); SFX.metal(); }, 300 + i * 550));
+  }
+  $('b-reglas').onclick = () => { estado.reglas = true; guardar(); ver(instalada || estado.instalarVisto ? 'cofre' : 'instalar'); };
+  $('b-instalado').onclick = $('b-luego').onclick = () => { estado.instalarVisto = true; guardar(); ver('cofre'); };
+  $('b-releer').onclick = () => ver('carta');
+  $('b-reglas2').onclick = () => ver('reglas');
+  $('b-guardar').onclick = () => ver('instalar');
+
+  /* 6. Cofre */
+  let reloj, globoT;
+  function cofre() {
+    $('candados').innerHTML = ANIOS.map((a, i) => { const f = frags(i); return '<button class="candado' + (f.n === f.de ? ' abierto' : '') + '" style="animation-delay:-' + (i * 0.7) + 's" data-i="' + i + '" aria-label="Candado ' + a.rom + ', se abre el ' + a.txt + '">' + candadoSVG(a.rom, i) +
+      '<div class="frags">' + Array.from({length: f.de}, (_, k) => '<i class="' + (k < f.n ? 'si' : '') + '"></i>').join('') + '</div></button>'; }).join('');
+    $('b-guardar').hidden = instalada;
+    $('bimbo-cofre').hidden = !estado.bimbo; // Bimbo se presenta dentro de la prueba del 25
+    const w = $('cofre-wrap'); w.classList.remove('cae'); void w.offsetWidth;
+    if (!calma) { w.classList.add('cae'); setTimeout(() => { SFX.golpe(); rafaga(innerWidth / 2, w.getBoundingClientRect().bottom - 10, 60, 6); }, 600); }
+    marcador();
+  }
+  $('candados').onclick = e => {
+    const b = e.target.closest('.candado'); if (!b) return;
+    despertar(); SFX.metal();
+    b.classList.remove('sacude'); void b.offsetWidth; b.classList.add('sacude');
+    setTimeout(() => b.classList.remove('sacude'), 520);
+    const a = ANIOS[b.dataset.i], f = frags(+b.dataset.i);
+    $('globo').textContent = f.n === f.de ? 'Candado ' + a.rom + ' · abierto' : f.n ? 'Candado ' + a.rom + ' · ' + f.n + ' de ' + f.de + ' fragmentos' : 'Candado ' + a.rom + ' · se abre el ' + a.txt;
+    $('globo').classList.add('v'); clearTimeout(globoT); globoT = setTimeout(() => $('globo').classList.remove('v'), 2200);
+  };
+  // Fragmentos conseguidos del candado t.
+  function frags(t) {
+    let desde = 0; for (let k = 0; k < t; k++) desde += TRAMOS[k];
+    let n = 0; for (let k = desde; k < desde + TRAMOS[t]; k++) if (((estado.dias || {})[claveDia(k)] || {}).hecho) n++;
+    return {n, de: TRAMOS[t]};
+  }
+  // Pruebas ya abiertas y sin terminar, la más reciente primero. Una pendiente de código no bloquea la de hoy.
+  function pendientes() {
+    const v = [];
+    for (let i = diaHoy(); i >= 0; i--) { const k = claveDia(i); if (window.DIAS && window.DIAS[k] && !((estado.dias || {})[k] || {}).hecho) v.push(i); }
+    return v;
+  }
+  let objetivo = 0, casoK = null;
+  function marcador() {
+    const ps = pendientes(), h = diaHoy();
+    clearInterval(reloj);
+    if (ps.length) {
+      const empezada = i => ((estado.dias || {})[claveDia(i)] || {}).paso > 0 || !!((estado.dias || {})[claveDia(i)] || {}).sub;
+      const texto = i => i === h ? (empezada(i) ? 'Seguir la prueba de hoy' : 'Abrir la prueba de hoy') : (empezada(i) ? 'Seguir la del ' : 'Prueba del ') + fechaTxt(i);
+      $('prox-t').textContent = ps.length > 1 ? 'Tienes ' + ps.length + ' pruebas abiertas' : empezada(ps[0]) ? 'Tienes una prueba a medias' : ps[0] === h ? 'Tienes una prueba nueva' : 'Tienes una prueba pendiente';
+      $('reloj').innerHTML = ps.map((i, n) => '<button class="' + (n ? 'ghost' : 'boton-hoy') + '"' + (n ? '' : ' id="b-hoy"') + ' data-i="' + i + '">' + texto(i) + '</button>').join('');
+      $('prox-f').textContent = '';
+      $('reloj').querySelectorAll('button').forEach(b => { b.onclick = () => { despertar(); casoK = claveDia(+b.dataset.i); ver('caso'); }; });
+      return;
+    }
+    if (h >= TOTAL - 1 && ahora() >= INICIO + (TOTAL - 1) * DIA) {
+      objetivo = Date.UTC(2027, 0, 16, 8);
+      $('prox-t').textContent = 'El cofre se abre en'; $('prox-f').textContent = '16 de enero, a las 9:00';
+    } else {
+      const sig = h < 0 ? 0 : h + 1;
+      objetivo = INICIO + sig * DIA;
+      $('prox-t').textContent = sig === 0 ? 'La primera prueba llega en' : 'La siguiente prueba llega en';
+      $('prox-f').textContent = fechaTxt(sig).replace(/^(\d+) de /, '$1 de ') + ', a las 9:00';
+    }
+    $('reloj').innerHTML = ['días', 'horas', 'min', 'seg'].map((u, i) => (i ? '<span class="sep">:</span>' : '') + '<div class="unidad"><div class="digitos"><div class="dig"><b>0</b></div><div class="dig"><b>0</b></div></div><small>' + u + '</small></div>').join('');
+    tic(true); reloj = setInterval(tic, 1000);
+  }
+  function tic(primera) {
+    const falta = objetivo - ahora();
+    if (falta <= 0) { marcador(); return; }
+    const v = [Math.floor(falta / 864e5), Math.floor(falta / 36e5) % 24, Math.floor(falta / 6e4) % 60, Math.floor(falta / 1e3) % 60];
+    const txt = v.map(n => String(Math.min(n, 99)).padStart(2, '0')).join('');
+    [...$('reloj').querySelectorAll('.dig b')].forEach((b, i) => {
+      if (b.textContent !== txt[i]) { b.textContent = txt[i]; if (!primera) { b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip'); } }
+    });
+  }
+
+  /* Lo que usa caso.js */
+  window.SL = {
+    $, espera, estado, guardar, SFX, rafaga, centro, despertar, voz,
+    sonidoOn: () => sonidoOn, scrollArriba: () => scrollTo(0, 0),
+    musica: v => { if (!musicaGain) return; const t = ctx.currentTime; musicaGain.gain.cancelScheduledValues(t); musicaGain.gain.setValueAtTime(Math.max(0.0001, musicaGain.gain.value), t); musicaGain.gain.exponentialRampToValueAtTime(v != null && sonidoOn ? v : sonidoOn ? 0.32 : 0.0001, t + 1.2); },
+    candadoSVG: rom => candadoSVG(rom, 'x'),
+    candado: k => { const i = Math.round((Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) - Date.UTC(2026, 11, 25)) / DIA), t = tramoDe(i).t; const f = frags(t); if (!((estado.dias || {})[k] || {}).hecho) f.n++; return Object.assign({rom: ANIOS[t].rom, ultimo: claveDia(tramoDe(i).desde + TRAMOS[t] - 1)}, f); }
+  };
+
+  $('b-ya').onclick = () => { despertar(); Object.assign(estado, {acepto: true, reglas: true, leida: true, instalarVisto: true}); guardar(); ver('cofre'); };
+  Promise.race([recuperar(), espera(1500)]).then(() => {
+    $('b-ya').hidden = !instalada; // recién instalada y sin avance: no obliga a repetir la carta
+    ver(estado.acepto && estado.reglas ? 'cofre' : 'aviso');
+  });
+
+  if ('serviceWorker' in navigator) {
+    try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+  }
+}
+</script>
+</body>
 </html>

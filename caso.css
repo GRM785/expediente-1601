@@ -1,0 +1,227 @@
+/* ===== Pruebas diarias ===== */
+#caso{justify-content:flex-start}
+.carpeta{position:relative;width:100%;margin:8vh auto 0;max-width:380px;aspect-ratio:1.25;perspective:1200px}
+.carpeta .tras,.carpeta .tapa{position:absolute;inset:0;border-radius:6px 14px 8px 8px;background:linear-gradient(160deg,#c99a5b,#9b6c34);box-shadow:0 26px 40px #000c}
+.carpeta .tras::before{content:"";position:absolute;left:0;top:-18px;width:42%;height:22px;border-radius:10px 10px 0 0;background:#b98a4e}
+.carpeta .hoja{position:absolute;left:6%;right:6%;top:7%;bottom:6%;background:var(--paper);border-radius:3px;transition:transform 1s cubic-bezier(.3,.8,.3,1) .3s}
+.carpeta .tapa{transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.5,0,.3,1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#3b2010;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-image:linear-gradient(160deg,#d3a666,#a2733a)}
+.carpeta .tapa small{font:13px "Special Elite",monospace;letter-spacing:.2em}
+.carpeta .tapa b{font:700 30px/1 Cinzel,serif;letter-spacing:.06em}
+.carpeta .tapa span{font:italic 19px "EB Garamond",serif}
+.carpeta .tapa .conf{position:absolute;right:8%;bottom:12%;font:700 15px Cinzel,serif;color:#a3121d;border:3px solid #a3121d;border-radius:6px;padding:4px 8px;transform:rotate(-12deg);opacity:.75}
+.carpeta.abierta .tapa{transform:rotateY(-160deg)}
+.carpeta.abierta .hoja{transform:translateY(-6%)}
+
+.nota-caso{position:relative;width:100%;text-align:left;background:var(--paper);color:var(--ink);border-radius:3px;padding:26px 22px;font:16.5px/1.7 "Special Elite","Courier New",monospace;box-shadow:0 24px 50px #000d;transform:rotate(.5deg);background-image:radial-gradient(120% 90% at 50% 40%,transparent 60%,#8a64302e);margin-top:4px}
+.nota-caso p{margin:0 0 .9em;min-height:1.7em}
+.nota-caso .cab{font:700 14px Cinzel,serif;letter-spacing:.12em;color:#7a1220;text-align:center;margin-bottom:14px}
+
+.cab-caso{font:13px "Special Elite",monospace;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;margin:4px 0 2px}
+.progreso{display:flex;justify-content:center;gap:6px;margin:4px 0 14px}
+.progreso i{width:26px;height:6px;border-radius:3px;background:#ffffff22;transition:background .4s}
+.progreso i.hecha{background:var(--brass)}
+.progreso i.ahora{background:var(--brass2);box-shadow:0 0 8px var(--brass)}
+
+/* Interrogatorio */
+.ficha{position:relative;width:100%;background:var(--paper);color:var(--ink);border-radius:4px;padding:20px 18px 18px;text-align:left;box-shadow:0 20px 44px #000d;transform:rotate(-.4deg);background-image:radial-gradient(120% 90% at 50% 40%,transparent 60%,#8a64302e)}
+.ficha .n{font:700 13px Cinzel,serif;letter-spacing:.12em;color:#7a1220}
+.ficha .q{font:600 21px/1.3 "EB Garamond",serif;margin:6px 0 14px}
+.ops{display:grid;gap:9px}
+.op{display:block;width:100%;text-align:left;font:17px/1.3 "EB Garamond",serif;letter-spacing:0;color:var(--ink);background:#fffaf0;border:1.5px solid #2a1a1233;border-radius:10px;box-shadow:0 2px 0 #2a1a1222;padding:12px 14px;min-height:48px}
+.op::after{display:none}
+.op.mal{background:#f1d6d0;color:#7a1220aa;text-decoration:line-through;animation:tiembla .4s}
+.op.bien{background:#e3efcf;border-color:#4e7a1e;color:#2f4d10;font-weight:600}
+.respuesta{font:15.5px/1.45 "Special Elite",monospace;min-height:3em;margin:14px 0 0;color:#2a1a12cc}
+.ficha .sellito{position:absolute;right:12px;top:12px;font:700 15px Cinzel,serif;letter-spacing:.06em;border:3px double currentColor;border-radius:6px;padding:3px 8px;transform:rotate(10deg) scale(2.4);opacity:0;mix-blend-mode:multiply;pointer-events:none}
+.ficha .sellito.v{animation:sellito .3s cubic-bezier(.6,0,.8,1.4) forwards}
+@keyframes sellito{to{opacity:.85;transform:rotate(10deg) scale(1)}}
+
+/* Aparición de Bimbo */
+.huellas{position:fixed;inset:0;z-index:30;pointer-events:none}
+.huella{position:absolute;width:34px;height:34px;opacity:0;animation:huella 2.6s ease forwards}
+@keyframes huella{10%{opacity:.9;transform:scale(1.15)}20%{transform:scale(1)}75%{opacity:.75}100%{opacity:0}}
+.apagon{position:fixed;inset:0;background:#000;z-index:25;opacity:0;pointer-events:none;transition:opacity 1.2s}
+.apagon.v{opacity:.82}
+.pantalla-video{position:fixed;inset:0;z-index:45;background:#2b030c;display:grid;place-items:center;opacity:0;transition:opacity .6s}
+.pantalla-video.v{opacity:1}
+.pantalla-video video{width:100%;height:100%;object-fit:contain}
+.pantalla-video .tapar{position:absolute;inset:auto 0 0;height:16%;background:linear-gradient(transparent,#2b030c)}
+
+/* Bimbo hablando */
+.bimbo-habla{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:end;width:100%;text-align:left;margin:6px 0 10px}
+.bimbo-habla img{width:118px;height:auto;filter:drop-shadow(0 10px 14px #000b);transform-origin:50% 100%;animation:respira 3.6s ease-in-out infinite}
+.bimbo-habla img.entra{animation:salta .7s cubic-bezier(.3,1.6,.5,1) both,respira 3.6s .7s ease-in-out infinite}
+@keyframes salta{from{transform:translateY(40px) scale(.6);opacity:0}}
+.bimbo-habla.grande{grid-template-columns:1fr;justify-items:center;text-align:center}
+.bimbo-habla.grande img{width:min(62vw,250px)}
+.bimbo-habla.grande .bocadillo{transform-origin:50% 0;margin-bottom:0}
+.bimbo-habla.grande .bocadillo::before{left:50%;top:-9px;bottom:auto;transform:translateX(-50%);border:10px solid transparent;border-bottom-color:var(--paper);border-top:0}
+.bimbo-habla .bocadillo{animation:none;opacity:1;transform:none;min-height:4.2em;cursor:pointer}
+.bimbo-habla .bocadillo.nuevo{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.85);opacity:.3}}
+.bimbo-habla .sigue{display:block;text-align:right;font:12px Cinzel,serif;color:#7a1220aa;margin-top:4px;animation:parpadeo 1.6s infinite}
+
+/* Puzle */
+.marco{width:100%;padding:8px;border-radius:10px;background:linear-gradient(135deg,#f7dc93,#a8721f 45%,#e3b04b);box-shadow:0 18px 40px #000c}
+.puzle{position:relative;width:100%;touch-action:none;background:#12040799;border-radius:4px;overflow:hidden}
+.pieza{position:absolute;left:0;top:0;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #0007,inset 0 0 0 2px #ffffff22;transition:transform .28s cubic-bezier(.3,1.3,.5,1),box-shadow .3s;cursor:grab;will-change:transform}
+.pieza.ok{box-shadow:inset 0 0 0 1px #e3b04b66}
+.pieza.arrastre{z-index:5;box-shadow:0 12px 24px #000c,inset 0 0 0 2px var(--brass);cursor:grabbing}
+.pieza.sacudir{animation:sac .3s}
+@keyframes sac{30%{filter:brightness(1.5)}}
+.resuelto .pieza{box-shadow:none;transition:box-shadow .8s}
+.resuelto{animation:brilla 1.2s ease}
+@keyframes brilla{40%{filter:brightness(1.35) saturate(1.2)}}
+.pie-foto{font:italic 18px "EB Garamond",serif;color:var(--brass3);min-height:1.5em;margin:10px 0 0}
+button:disabled{opacity:.4}
+
+/* Reto de WhatsApp */
+.reto{width:100%;background:linear-gradient(135deg,#ffffff14,#ffffff05);border:1px solid #e3b04b55;border-radius:18px;padding:18px 16px;text-align:left}
+.reto h3{font:700 17px Cinzel,serif;color:var(--brass3);margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.reto h3 svg{width:22px;height:22px;flex:none}
+.reto p{margin:0 0 12px}
+.boton-wa{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 15px Cinzel,serif;color:#fff;background:#1f8f4e;border-radius:12px;padding:11px 16px;box-shadow:0 6px 14px #0008}
+.boton-wa svg{width:20px;height:20px}
+.codigo{display:flex;gap:10px;margin-top:16px}
+.codigo input{flex:1;font:22px/1 "Special Elite",monospace;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--ink);background:var(--paper);border:0;border-radius:12px;padding:12px;box-shadow:inset 0 2px 6px #0004;-webkit-user-select:text;user-select:text}
+.codigo input:focus{outline:3px solid var(--brass)}
+.codigo button{padding:12px 16px}
+.codigo.mal input{animation:tiembla .4s;background:#f1d6d0}
+
+/* Cierre */
+.fragmento{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:4vh auto 6px;display:grid;place-items:center}
+.fragmento .halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffcf7a66,transparent 65%);animation:halo 2.4s ease-in-out infinite}
+@keyframes halo{50%{transform:scale(1.15);opacity:.7}}
+.fragmento svg{width:78%;filter:drop-shadow(0 10px 20px #000c);animation:llega 1.4s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes llega{from{transform:translateY(-60vh) rotate(-200deg) scale(.4);opacity:0}}
+.marcas{display:flex;justify-content:center;gap:10px;margin:6px 0 14px}
+.marcas i{width:30px;height:30px;border-radius:50%;border:2px solid var(--brass2);display:grid;place-items:center}
+.marcas i.si{background:radial-gradient(circle at 35% 30%,#f7dc93,#a8721f);box-shadow:0 0 12px #e3b04b99}
+.marcas i.nueva{animation:marca .8s 1.2s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes marca{from{transform:scale(0)}}
+
+/* Cofre: botón de la prueba del día y fragmentos */
+.boton-hoy{margin:8px 0 4px;font-size:18px;padding:16px 26px;animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.05);box-shadow:0 2px 0 #6e4814,0 0 30px #e3b04baa,inset 0 1px 0 #fff6}}
+.candado .frags{display:flex;justify-content:center;gap:3px;margin-top:2px}
+.candado .frags i{width:7px;height:7px;border-radius:50%;background:#0006;border:1px solid #e3b04b88}
+.candado .frags i.si{background:var(--brass3);box-shadow:0 0 6px var(--brass)}
+
+/* Parejas */
+.tablero-parejas{display:grid;gap:8px;width:100%;perspective:800px}
+.carta{position:relative;overflow:visible;aspect-ratio:3/4;padding:0;min-height:0;border-radius:10px;background:none;box-shadow:none;transform-style:preserve-3d;transition:transform .45s}
+.carta::after{display:none}
+.carta span{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;overflow:hidden}
+.carta .dorso{background:radial-gradient(circle at 50% 40%,#5a1a24,#2a0a10);border:2px solid var(--brass2);box-shadow:0 6px 14px #0009}
+.carta .dorso::after{content:"16·01";font:700 13px Cinzel,serif;color:var(--brass)}
+.carta .cara{background:var(--paper);transform:rotateY(180deg);border:2px solid var(--brass)}
+.carta .cara img{width:100%;height:100%;object-fit:cover}
+.carta .cara b{font:700 15px/1.15 Cinzel,serif;color:var(--ink);padding:4px;text-align:center}
+.carta .cara img+b{position:absolute;bottom:0;left:0;right:0;background:#f2e4c6dd;font-size:12px}
+.carta.vuelta{transform:rotateY(180deg)}
+.carta.ok .cara{box-shadow:0 0 14px #e3b04b;border-color:#f7dc93}
+
+/* Ordenar */
+ol.ordenar{list-style:none;padding:0;margin:0 0 4px;width:100%;display:grid;gap:8px;text-align:left}
+ol.ordenar li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;background:var(--paper);color:var(--ink);border-radius:10px;padding:11px 12px;font:16px/1.3 "EB Garamond",serif;box-shadow:0 4px 10px #0008;cursor:pointer;transition:transform .2s}
+ol.ordenar li .num{font:700 15px Cinzel,serif;color:#7a1220;text-align:center}
+ol.ordenar li.sel{transform:scale(1.03);outline:3px solid var(--brass)}
+ol.ordenar li.fijo{background:#e3efcf}
+
+/* Chat */
+.chat{width:100%;border-radius:16px;overflow:hidden;background:#0b141a;box-shadow:0 18px 40px #000c;text-align:left;font:15px/1.35 -apple-system,system-ui,sans-serif}
+.chat-cab{display:flex;gap:10px;align-items:center;background:#1f2c33;padding:10px 12px;color:#e9edef}
+.chat-cab i{width:34px;height:34px;border-radius:50%;background:#6a7175 url("bimbo/bimbo-lupa.png") center/140% no-repeat}
+.chat-cab b{display:block;font-weight:600}
+.chat-cab small{color:#8696a0}
+.chat-cuerpo{height:46vh;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;background:#0b141a}
+.msg{max-width:80%;padding:7px 10px 5px;border-radius:9px;color:#e9edef;animation:pop .25s}
+.msg small{display:block;text-align:right;font-size:11px;color:#8696a0;margin-top:2px}
+.msg.suyo{align-self:flex-start;background:#202c33}
+.msg.mio{align-self:flex-end;background:#005c4b}
+.msg.sep{align-self:center;background:#182229;color:#8696a0;font-size:12px;padding:4px 10px}
+.msg.escribe{display:flex;gap:4px;padding:10px 12px}
+.msg.escribe i{width:7px;height:7px;border-radius:50%;background:#8696a0;animation:parpadeo 1s infinite}
+.msg.escribe i:nth-child(2){animation-delay:.2s}.msg.escribe i:nth-child(3){animation-delay:.4s}
+.chat-ops{display:grid;gap:6px;padding:8px;background:#1f2c33}
+.chat-ops .op{background:#2a3942;color:#e9edef;border:0;font:15px -apple-system,system-ui,sans-serif}
+
+/* Llamada */
+.llamada{position:fixed;inset:0;z-index:46;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 50px) 24px calc(env(safe-area-inset-bottom) + 40px);background:linear-gradient(#3a3f47,#15171b);color:#fff;font:16px -apple-system,system-ui,sans-serif;opacity:0;transition:opacity .5s}
+.llamada.v{opacity:1}
+.ll-top{text-align:center}.ll-top small{display:block;color:#fff9;font-size:13px;margin-bottom:6px}.ll-top b{display:block;font-size:32px;font-weight:400}.ll-top span{color:#fffb;font-size:15px}
+.ll-foto{margin:30px 0 20px;width:120px;height:120px;border-radius:50%;background:#555;display:grid;place-items:center;animation:latido 1.6s infinite}
+.ll-foto i{width:56px;height:56px;border-radius:50%;background:#888;box-shadow:0 40px 0 10px #888;clip-path:inset(0 -20px -14px -20px round 0 0 60px 60px)}
+.ll-sub{min-height:110px;width:100%;text-align:center;font-size:18px;line-height:1.4}
+.ll-sub p{margin:0 0 8px;animation:pop .3s}.ll-sub p.tu{color:#7ee2a8}
+.ll-ops{display:grid;gap:8px;width:100%;margin-top:10px}
+.ll-ops .op{background:#ffffff1c;color:#fff;border:1px solid #ffffff33;font:16px -apple-system,system-ui,sans-serif}
+.ll-ops .op.mal{background:#ff3b3033;text-decoration:line-through;color:#fff8}
+.ll-bot{margin-top:auto;display:flex;gap:90px}
+.ll-bot button{width:72px;height:72px;border-radius:50%;padding:0;min-height:0;font-size:30px;color:#fff;box-shadow:none}
+.ll-bot button::after{display:none}
+.ll-no{background:#ff3b30;transition:transform .4s}.ll-no.huye{transform:translate(-30px,60px) rotate(-20deg) scale(.7);opacity:.5}
+.ll-si{background:#34c759;animation:latido 1.2s infinite}
+
+/* Candado abierto */
+.candado.abierto{animation:none;opacity:.45;filter:grayscale(.3)}
+.candado.abierto svg path:first-of-type{transform:translateY(-12px)}
+.abierto{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:4vh}
+.candado-cae{width:120px;animation:cae-candado 1.6s cubic-bezier(.4,0,.6,1) both}
+.candado-cae svg{width:100%;filter:drop-shadow(0 10px 14px #000c)}
+.candado-cae svg path:first-of-type{animation:argolla .4s .2s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes argolla{to{transform:translateY(-14px)}}
+@keyframes cae-candado{0%,35%{transform:none}55%{transform:translateY(-14px) rotate(-8deg)}100%{transform:translateY(10px) rotate(14deg)}}
+.pista-carta{position:relative;width:100%;margin-top:10px;background:var(--paper);color:var(--ink);border-radius:4px;padding:18px;text-align:center;box-shadow:0 20px 40px #000c;transform:rotate(-1deg);animation:entra 1s .8s both}
+.pista-carta small{font:700 12px Cinzel,serif;letter-spacing:.14em;color:#7a1220}
+.pista-carta p{font:italic 21px/1.35 "EB Garamond",serif;margin:8px 0}
+.pista-carta .letra{font:700 64px/1 "Cinzel Decorative",serif;color:#7a1220;margin:6px 0 2px}
+
+/* Maleta */
+.maleta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;transition:transform .5s}
+.maleta .obj{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;min-height:0;background:#ffffff12;color:var(--txt);border:1.5px solid #e3b04b44;border-radius:12px;box-shadow:none;font:14px/1.2 "EB Garamond",serif;letter-spacing:0}
+.maleta .obj::after{display:none}
+.maleta .obj span{font-size:28px}
+.maleta .obj.si{background:linear-gradient(#f5d27f,var(--brass2));color:#2a0c12;border-color:var(--brass3);transform:scale(1.04)}
+.maleta.cerrada{transform:scale(.96)}.maleta.cerrada .obj:not(.si){opacity:.25}
+
+/* Bimbo en el centro: tapa el minijuego hasta que termina de hablar */
+.bimbo-centro{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:calc(env(safe-area-inset-top) + 60px) 22px calc(env(safe-area-inset-bottom) + 30px);background:radial-gradient(circle at 50% 40%,#3a0d18f2,#12040af7);opacity:0;transition:opacity .3s;cursor:pointer}
+.bimbo-centro.v{opacity:1}
+.bimbo-centro img{width:min(60vw,250px);max-height:42vh;object-fit:contain;filter:drop-shadow(0 10px 14px #000b);transform-origin:50% 100%;animation:salta .7s cubic-bezier(.3,1.6,.5,1) both,respira 3.6s .7s ease-in-out infinite}
+.bimbo-centro .bocadillo{width:100%;max-width:400px;margin:8px 0 0;text-align:center;font-size:17px;min-height:6.5em;opacity:1;transform:none;animation:none}
+.bimbo-centro .bocadillo::before{left:50%;top:-9px;bottom:auto;transform:translateX(-50%);border:10px solid transparent;border-bottom-color:var(--paper);border-top:0}
+.bimbo-centro .bocadillo.nuevo{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+.bimbo-centro .sigue{display:block;font:12px Cinzel,serif;color:#7a1220;margin-top:8px;animation:parpadeo 1.6s infinite}
+
+/* Reto con varias personas y espera del código */
+.personas{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.personas button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;text-align:left;background:#ffffff10;color:var(--txt);border:1px solid #e3b04b44;border-radius:12px;box-shadow:none;padding:9px 12px;font:17px "EB Garamond",serif;letter-spacing:0}
+.personas button::after{display:none}
+.personas button::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--brass)}
+.personas button.si{color:var(--dim)}
+.personas button.si::before{content:"✓";background:var(--brass);color:#2a0c12;display:grid;place-items:center;font:700 14px system-ui}
+.espera-txt{font:italic 16px "EB Garamond",serif;color:var(--dim);margin:16px 0 0;text-align:center}
+
+/* Llave que se monta y se mete en el candado */
+.mesa-llave{position:relative;overflow-x:clip;width:100%;height:min(66vh,560px);touch-action:none;-webkit-user-select:none;user-select:none}
+.mesa-llave .ll-candado{position:absolute;left:50%;top:0;height:39%;aspect-ratio:160/190;transform:translateX(-50%);z-index:3;pointer-events:none;filter:drop-shadow(0 12px 16px #000c)}
+.mesa-llave svg{display:block;width:100%;height:100%;overflow:visible}
+.mesa-llave .argolla{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.mesa-llave .abierto-ya .argolla{transform:translateY(-16px)}
+.mesa-llave .abierto-ya{animation:cand-tiembla .5s}
+@keyframes cand-tiembla{25%{transform:translateX(-50%) rotate(-5deg)}70%{transform:translateX(-50%) rotate(4deg)}}
+.ll-hueco,.ll-pieza,.ll-entera{position:absolute;left:0;top:0}
+.ll-pieza,.ll-entera{touch-action:none;cursor:grab;transition:transform .25s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 6px 8px #000a)}
+.ll-pieza{z-index:4}
+.ll-pieza>div{position:absolute;left:0;pointer-events:none}
+.ll-pieza.cogida,.ll-entera.cogida{transition:none;cursor:grabbing;filter:drop-shadow(0 14px 16px #000c)}
+.ll-pieza.cogida{z-index:6}
+.ll-pieza.puesta{z-index:2;filter:none}
+.ll-entera{z-index:2}
+.ll-entera .giro{width:100%;height:100%;transition:transform .6s cubic-bezier(.5,0,.3,1)}
+.ll-entera.girada .giro{transform:scaleX(-1)}
+.ll-entera .flecha{position:absolute;left:0;right:0;top:-34px;text-align:center;font:normal 34px/1 system-ui;color:var(--brass3);animation:sube 1.2s ease-in-out infinite}
+.ll-entera.cogida .flecha,.ll-entera.dentro .flecha{display:none}
+@keyframes sube{50%{transform:translateY(-10px);opacity:.4}}
+.aviso-llave{font:italic 18px "EB Garamond",serif;color:var(--brass3);min-height:1.5em;margin:4px 0}
