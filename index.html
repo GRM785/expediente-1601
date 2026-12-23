@@ -195,6 +195,21 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
 <button id="sonido" aria-label="Sonido"></button>
 <main>
 
+<!-- 0. Entrada en iPhone: se guarda antes de empezar, porque el icono no comparte lo guardado con Safari -->
+<section id="instalar">
+  <h2>Hay algo a tu nombre</h2>
+  <div class="movil" aria-hidden="true"><div class="apps"><i></i><i></i><i></i><i></i><i></i><i></i><img src="icon-192.png" alt=""><i></i></div></div>
+  <p>Es confidencial, así que no se abre aquí. Guárdalo primero en tu iPhone:</p>
+  <ol class="pasos">
+    <li id="paso-safari" hidden><span>Abre este enlace en <b>Safari</b>.</span></li>
+    <li><span>Toca compartir <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>. Si no lo ves, toca antes <b>···</b></span></li>
+    <li><span>Baja y elige <b>Añadir a pantalla de inicio</b>. Luego, <b>Añadir</b>, sin cambiar nada.</span></li>
+    <li><span>Sal de aquí y abre el icono <b>Seis llaves</b>. Ahí empieza todo.</span></li>
+  </ol>
+  <p class="small" style="margin:22px 0 0">¿Ya lo guardaste? Ábrelo siempre desde su icono.</p>
+  <button class="link" id="b-aqui" style="font-size:14px;opacity:.75;margin-top:14px">No puedo guardarlo, seguir aquí</button>
+</section>
+
 <!-- 1. Aviso -->
 <section id="aviso">
   <div class="noti"><img src="icon-192.png" alt=""><div><small>ahora</small><b>Remitente desconocido</b><span>Tengo algo que es tuyo. Ábrelo cuando estés a solas.</span></div></div>
@@ -208,7 +223,6 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
     </div>
   </div>
   <p class="pista-toque" id="pista-toque">Toca el sello para abrirlo</p>
-  <button class="link" id="b-ya" hidden>Ya leí la carta: ir al cofre</button>
 </section>
 
 <!-- 2. Carta -->
@@ -255,22 +269,6 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
   <h2>Las reglas del cofre</h2>
   <ol class="reglas" id="lista-reglas"></ol>
   <div class="row"><button id="b-reglas" class="tarde" style="animation-delay:1.8s">Entendido</button></div>
-</section>
-
-<!-- 5. Instalar -->
-<section id="instalar">
-  <h2>Guarda el cofre</h2>
-  <div class="movil" aria-hidden="true"><div class="apps"><i></i><i></i><i></i><i></i><i></i><i></i><img src="icon-192.png" alt=""><i></i></div></div>
-  <ol class="pasos">
-    <li><span>Si lo has abierto desde WhatsApp, ábrelo antes en <b>Safari</b>.</span></li>
-    <li><span>Toca compartir <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> (si no lo ves, toca antes <b>···</b>).</span></li>
-    <li><span>Elige <b>Añadir a pantalla de inicio</b> y luego <b>Añadir</b>.</span></li>
-    <li><span>A partir de ahora, abre el cofre desde su icono.</span></li>
-  </ol>
-  <div class="row">
-    <button id="b-instalado">Hecho</button>
-    <button id="b-luego" class="ghost">Más tarde</button>
-  </div>
 </section>
 
 <!-- 6. Cofre -->
@@ -329,7 +327,6 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
   <div class="row" style="padding-top:4px">
     <button class="link" id="b-releer">Releer la carta</button>
     <button class="link" id="b-reglas2">Las reglas</button>
-    <button class="link" id="b-guardar" hidden>Guardar en el iPhone</button>
   </div>
 </section>
 
@@ -404,6 +401,7 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
     try { const r = await (await caches.open(COPIA)).match('avance.json'); if (r) { Object.assign(estado, await r.json()); localStorage.setItem('seisllaves4', JSON.stringify(estado)); } } catch (e) {}
   }
   const instalada = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const esIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ===== Sonido sintetizado (sin archivos) ===== */
@@ -416,7 +414,7 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
   // En iPhone, que suene aunque el móvil esté en silencio.
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
   // La música arranca con el primer toque en cualquier sitio.
-  addEventListener('pointerdown', () => despertar(), {once: true});
+  addEventListener('pointerdown', function toque() { if ($('instalar').classList.contains('on')) return; removeEventListener('pointerdown', toque); despertar(); });
   function despertar() {
     try {
       if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -668,18 +666,15 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
     $('lista-reglas').innerHTML = REGLAS.map(r => '<li>' + LLAVE + '<span>' + r + '</span></li>').join('');
     [...$('lista-reglas').children].forEach((li, i) => setTimeout(() => { li.classList.add('v'); SFX.metal(); }, 300 + i * 550));
   }
-  $('b-reglas').onclick = () => { estado.reglas = true; guardar(); ver(instalada || estado.instalarVisto ? 'cofre' : 'instalar'); };
-  $('b-instalado').onclick = $('b-luego').onclick = () => { estado.instalarVisto = true; guardar(); ver('cofre'); };
+  $('b-reglas').onclick = () => { estado.reglas = true; guardar(); ver('cofre'); };
   $('b-releer').onclick = () => ver('carta');
   $('b-reglas2').onclick = () => ver('reglas');
-  $('b-guardar').onclick = () => ver('instalar');
 
   /* 6. Cofre */
   let reloj, globoT;
   function cofre() {
     $('candados').innerHTML = ANIOS.map((a, i) => { const f = frags(i); return '<button class="candado' + (f.n === f.de ? ' abierto' : '') + '" style="animation-delay:-' + (i * 0.7) + 's" data-i="' + i + '" aria-label="Candado ' + a.rom + ', se abre el ' + a.txt + '">' + candadoSVG(a.rom, i) +
       '<div class="frags">' + Array.from({length: f.de}, (_, k) => '<i class="' + (k < f.n ? 'si' : '') + '"></i>').join('') + '</div></button>'; }).join('');
-    $('b-guardar').hidden = instalada;
     $('bimbo-cofre').hidden = !estado.bimbo; // Bimbo se presenta dentro de la prueba del 25
     const w = $('cofre-wrap'); w.classList.remove('cae'); void w.offsetWidth;
     if (!calma) { w.classList.add('cae'); setTimeout(() => { SFX.golpe(); rafaga(innerWidth / 2, w.getBoundingClientRect().bottom - 10, 60, 6); }, 600); }
@@ -750,10 +745,13 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
     candado: k => { const i = Math.round((Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) - Date.UTC(2026, 11, 25)) / DIA), t = tramoDe(i).t; const f = frags(t); if (!((estado.dias || {})[k] || {}).hecho) f.n++; return Object.assign({rom: ANIOS[t].rom, ultimo: claveDia(tramoDe(i).desde + TRAMOS[t] - 1)}, f); }
   };
 
-  $('b-ya').onclick = () => { despertar(); Object.assign(estado, {acepto: true, reglas: true, leida: true, instalarVisto: true}); guardar(); ver('cofre'); };
   Promise.race([recuperar(), espera(1500)]).then(() => {
-    $('b-ya').hidden = !instalada; // recién instalada y sin avance: no obliga a repetir la carta
-    ver(estado.acepto && estado.reglas ? 'cofre' : 'aviso');
+    const empezar = () => ver(estado.acepto && estado.reglas ? 'cofre' : 'aviso');
+    if (!esIphone || instalada || estado.navegador || window.FECHA_FALSA) { empezar(); return; }
+    // iPhone sin instalar: nada se empieza en Safari, para que todo el avance viva en el icono.
+    $('paso-safari').hidden = !/CriOS|FxiOS|EdgiOS|GSA\//.test(navigator.userAgent) && /Safari\//.test(navigator.userAgent);
+    $('b-aqui').onclick = () => { estado.navegador = true; guardar(); $('sonido').hidden = false; despertar(); empezar(); };
+    $('sonido').hidden = true; ver('instalar');
   });
 
   if ('serviceWorker' in navigator) {
