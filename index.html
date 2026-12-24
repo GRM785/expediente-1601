@@ -759,5 +759,19 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
   }
 }
 </script>
+<script>
+(() => {
+  const mirar = () => {
+    const ahora = Date.now(), k = new Date(ahora - 288e5).toISOString().slice(0, 10); // 9:00 en España = 8:00 UTC
+    if (document.hidden || !navigator.onLine || k < '2026-12-25' || k > '2027-01-15' || (window.DIAS || {})[k]) return;
+    if (!document.querySelector('#cofre.on')) return;
+    try { if (ahora - (+sessionStorage.getItem('recarga') || 0) < 6e5) return; sessionStorage.setItem('recarga', ahora); } catch (e) { return; }
+    location.reload();
+  };
+  document.addEventListener('visibilitychange', () => setTimeout(mirar, 300));
+  addEventListener('pageshow', () => setTimeout(mirar, 300));
+  setInterval(mirar, 5000);
+})();
+</script>
 </body>
 </html>

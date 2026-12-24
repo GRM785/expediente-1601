@@ -31,6 +31,13 @@ window.Caso = (() => {
 
   // ---------- Piezas comunes ----------
   const html = (s) => { raiz.innerHTML = s; S.scrollArriba(); };
+  // Espera a que toque la pantalla, sin prisa. La capa deja desplazar la página y no tapa el botón del sonido.
+  const tocar = () => new Promise(ok => {
+    const c = document.createElement('div'); c.className = 'toca-seguir'; c.innerHTML = '<span>Toca la pantalla para seguir ▸</span>';
+    document.body.appendChild(c); void c.offsetWidth; c.classList.add('v');
+    c.onclick = () => { S.despertar(); c.remove(); ok(); };
+  });
+
   const boton = (txt, cls = '') => new Promise(ok => {
     const r = document.createElement('div'); r.className = 'row'; r.innerHTML = '<button class="' + cls + '">' + txt + '</button>';
     raiz.appendChild(r); r.querySelector('button').onclick = () => { S.despertar(); r.remove(); ok(); };
@@ -100,7 +107,7 @@ window.Caso = (() => {
               raiz.querySelectorAll('.op').forEach(x => x.disabled = true);
               b.classList.add('bien'); se.textContent = 'Confirmado'; se.style.color = '#2f6b12'; se.classList.add('v');
               S.SFX.golpe(); S.rafaga(...S.centro(b), 30, 4);
-              await S.espera(2600); sub.q = i + 1; S.guardar(); ok();
+              sub.q = i + 1; S.guardar(); await S.espera(500); await tocar(); ok();
             } else {
               b.classList.add('mal'); b.disabled = true; S.SFX.metal();
             }
@@ -417,7 +424,14 @@ window.Caso = (() => {
         await S.espera(1600);
         if (abre.dice) { await S.espera(1800); await habla('senala', abre.dice); }
       }
-      await boton('Volver al cofre');
+      // Informe para Guillermo: WhatsApp con el texto escrito. Sin número, porque la web es pública: ella elige el chat.
+      const [, mes, num] = clave.split('-'), fecha = +num + ' de ' + (mes === '12' ? 'diciembre' : 'enero');
+      const informe = '🔍 Informe para el inspector Bimbo\nCaso del ' + fecha + ': RESUELTO.\n' + (completa && abre ? '🔓 ¡Candado ' + c.rom + ' abierto!' : '🗝️ Fragmento ' + c.n + ' de ' + c.de + ' del candado ' + c.rom + '.') + '\nFirmado: agente Lucía';
+      const inf = document.createElement('div'); inf.className = 'informe';
+      inf.innerHTML = '<p>Último trámite: envía el informe a tu nen. El texto ya está escrito, solo tienes que elegir su chat.</p><a class="boton-wa" href="whatsapp://send?text=' + encodeURIComponent(informe) + '">' + WA + 'Enviar informe</a>';
+      raiz.appendChild(inf);
+      inf.querySelector('a').onclick = () => { S.despertar(); S.SFX.golpe(); inf.classList.add('enviado'); };
+      await boton('Volver al cofre', 'ghost');
     }
   };
 

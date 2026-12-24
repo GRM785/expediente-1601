@@ -244,3 +244,14 @@ ol.ordenar li.fijo{background:#e3efcf}
 .olfato span{min-width:5.4em}
 .pantalla-video.llave{background:#210208}
 .pantalla-video.llave .tapar{display:none}
+
+/* Informe del día por WhatsApp */
+.informe{width:100%;margin:22px 0 4px;padding:16px;border:1px solid #e3b04b44;border-radius:16px;background:#ffffff0c;text-align:center}
+.informe p{margin:0 0 12px;font-size:16px;color:var(--dim)}
+.informe .boton-wa{margin:0 auto}
+.informe.enviado{opacity:.75}
+
+/* Aviso para pasar a la siguiente pregunta */
+.toca-seguir{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .4s;cursor:pointer}
+.toca-seguir.v{opacity:1}
+.toca-seguir span{width:100%;padding:44px 20px calc(env(safe-area-inset-bottom) + 22px);text-align:center;font:600 15px Cinzel,serif;color:var(--brass3);background:linear-gradient(transparent,#12040af2 55%);animation:parpadeo 1.8s infinite}
