@@ -26,6 +26,7 @@
 .ficha{position:relative;width:100%;background:var(--paper);color:var(--ink);border-radius:4px;padding:20px 18px 18px;text-align:left;box-shadow:0 20px 44px #000d;transform:rotate(-.4deg);background-image:radial-gradient(120% 90% at 50% 40%,transparent 60%,#8a64302e)}
 .ficha .n{font:700 13px Cinzel,serif;letter-spacing:.12em;color:#7a1220}
 .ficha .q{font:600 21px/1.3 "EB Garamond",serif;margin:6px 0 14px}
+.ficha .prueba{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;margin:10px 0 4px;border:6px solid #fffdf6;box-shadow:0 4px 12px #0006;transform:rotate(.8deg)}
 .ops{display:grid;gap:9px}
 .op{display:block;width:100%;text-align:left;font:17px/1.3 "EB Garamond",serif;letter-spacing:0;color:var(--ink);background:#fffaf0;border:1.5px solid #2a1a1233;border-radius:10px;box-shadow:0 2px 0 #2a1a1222;padding:12px 14px;min-height:48px}
 .op::after{display:none}
@@ -228,7 +229,7 @@ ol.ordenar li.fijo{background:#e3efcf}
 
 /* La lupa de Bimbo */
 .lupa-caja{position:relative;width:100%;overflow:hidden;border-radius:4px;touch-action:none;-webkit-user-select:none;user-select:none;cursor:none;background:#12040a}
-.lupa-caja .fondo{display:block;width:100%;height:100%;object-fit:fill;filter:brightness(.3) sepia(.7) blur(2.5px);transform:scale(1.02);pointer-events:none;-webkit-user-drag:none;transition:filter 1.2s}
+.lupa-caja .fondo{display:block;width:100%;height:100%;object-fit:fill;filter:brightness(var(--luz,.3)) sepia(.7) blur(2.5px);transform:scale(1.02);pointer-events:none;-webkit-user-drag:none;transition:filter 1.2s}
 .lupa-caja.clara .fondo{filter:none}
 .lupa-caja.clara .lente{opacity:0}
 .lente{position:absolute;left:0;top:0;pointer-events:none;z-index:3;filter:drop-shadow(0 10px 12px #000c);transition:opacity .5s}
@@ -251,7 +252,164 @@ ol.ordenar li.fijo{background:#e3efcf}
 .informe .boton-wa{margin:0 auto}
 .informe.enviado{opacity:.75}
 
+/* La maraña de cables */
+.cables{width:100%;padding:8px 6px;border-radius:14px;background:radial-gradient(circle at 50% 50%,#3b2417,#1a0d0a 75%);box-shadow:inset 0 0 0 2px #a8721f88,inset 0 0 34px #000a,0 14px 30px #000a}
+.cables svg{display:block;width:100%;touch-action:none;overflow:visible}
+.cables path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cables .borde{stroke:#150906;stroke-width:12}
+.cables .funda{stroke:#a78f7e;stroke-width:6.5;transition:stroke .5s}
+.cables .luz{stroke:#fff;stroke-width:1.4;opacity:.35;transform:translate(-1px,-1.3px)}
+.cables .pulso{stroke:#fff6d5;stroke-width:7;stroke-dasharray:0 200;opacity:0}
+.cables .cable.pista .pulso{animation:chispazo 2.5s ease-in-out}
+@keyframes chispazo{0%{stroke-dasharray:0 200;opacity:1}70%{stroke-dasharray:55 200;opacity:1}100%{stroke-dasharray:55 200;opacity:0}}
+.cables .cable.unido .funda{stroke:var(--c);filter:drop-shadow(0 0 5px var(--c))}
+.cables .toque{fill:transparent}
+.cables text{font:700 17px Cinzel,serif;text-anchor:middle;fill:#3a1f08;pointer-events:none}
+.cables .hueco text{fill:var(--brass3)}
+.cables .clavija,.cables .hueco{cursor:pointer}
+.cables .clavija.sel rect:nth-child(2){stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 8px #f7dc93)}
+.cables .unido rect:nth-child(2){stroke:var(--c);stroke-width:3.5}
+.cables .hueco.unido text{fill:var(--c)}
+.cables .hueco.mal{animation:calambre .4s}
+.cables .hueco.mal rect:nth-child(2){fill:#8c1622}
+@keyframes calambre{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.cables .tirante{stroke:#f7dc93;stroke-width:3;stroke-dasharray:3 8;pointer-events:none}
+
+/* Las tortitas de María */
+.tortitas{position:relative;width:100%;height:370px;border-radius:14px;overflow:hidden;touch-action:none;cursor:pointer;background:radial-gradient(circle at 50% 0,#ffcf8a33,transparent 60%),linear-gradient(#4a2017,#2b110d);box-shadow:inset 0 0 0 2px #a8721f88,0 14px 30px #000a}
+.tortitas .mantel{position:absolute;inset:auto 0 0;height:96px;background:repeating-linear-gradient(90deg,#b0141f55 0 18px,transparent 18px 36px),repeating-linear-gradient(#b0141f55 0 18px,transparent 18px 36px),#f2e4c6;box-shadow:0 -6px 18px #0008}
+.tortitas .plato{position:absolute;bottom:0;width:33.33%;height:100%}
+.tortitas .plato[data-i="1"]{left:33.33%}.tortitas .plato[data-i="2"]{left:66.66%}
+.tortitas .plato i{position:absolute;left:1.5%;right:1.5%;bottom:44px;height:26px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#fff 45%,#dfe6ee 62%,#fff 70%,#b9c4d1);box-shadow:0 7px 9px #0007}
+.tortitas .plato.meta i{box-shadow:0 7px 9px #0007,0 0 0 4px #f0b429,0 0 20px 4px #e3b04b}
+.tortitas .plato b{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 12.5px Cinzel,serif;color:#7a1220}
+.tortitas .plato.mal i{animation:calambre .4s;background:#f3a6a0}
+.tortita{position:absolute;left:0;top:0;border-radius:46%/60%;background:linear-gradient(#e9a650 0 22%,#c97c2c 40%,#f3d59a 52%,#e8bd74 74%,#b86d24);box-shadow:0 3px 4px #0006,inset 0 2px 3px #ffe2a8aa;transition:transform .24s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+.tortita u{position:absolute;left:7%;right:7%;top:3px;height:42%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#c97a2b 40%,#dd9b4a 80%,transparent)}
+.tortita.t1 u{background:radial-gradient(ellipse at 45% 40%,#b96a22 40%,#d9923f 80%,transparent)}
+.tortita.t3 u{background:radial-gradient(ellipse at 55% 40%,#bd7026 45%,#dc9945 80%,transparent)}
+.tortita.alzada{filter:drop-shadow(0 14px 8px #0007) brightness(1.08)}
+.tortita.cogida{transition:none;filter:drop-shadow(0 18px 10px #0008) brightness(1.08)}
+.tortitas.lista .tortita[data-k="0"]::before{content:"";position:absolute;left:4%;right:4%;top:0;height:78%;border-radius:50% 50% 46% 54%/50% 50% 60% 70%;background:linear-gradient(#a2480ddd,#6d2a06dd);box-shadow:inset 0 3px 4px #ffb86699;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+.tortitas.lista .tortita[data-k="0"]::after{content:"";position:absolute;left:50%;top:-11px;width:24px;height:15px;margin-left:-12px;border-radius:4px;background:linear-gradient(#fff3a8,#f3cf52);box-shadow:0 3px 3px #0005;transform:rotate(-6deg);animation:pop .5s .25s cubic-bezier(.3,1.5,.5,1) both}
+.estado-juego{font:italic 18px/1.35 "EB Garamond",serif;color:var(--brass3);min-height:2.7em;margin:4px 0 8px}
+
+/* Fotos de recompensa de los cables */
+.cables text.nombre{font-size:12px;letter-spacing:-.02em}
+.album{display:flex;justify-content:center;gap:8px;margin:14px 0 0}
+.album i,.album button{width:54px;height:62px;min-height:0;padding:4px 4px 12px;border-radius:3px;background:#fffaf0;box-shadow:0 5px 10px #0009}
+.album i{display:grid;place-items:center;padding:0;background:#ffffff12;box-shadow:inset 0 0 0 1.5px #e3b04b55;font:700 20px Cinzel,serif;color:#e3b04b88}
+.album button::after{display:none}
+.album img,.album b{display:grid;place-items:center;width:100%;height:100%;object-fit:cover;background:#7a1220;color:var(--brass3);font:700 20px Cinzel,serif}
+.album button:nth-child(odd){transform:rotate(-3deg)}.album button:nth-child(even){transform:rotate(2.5deg)}
+.premio{position:fixed;inset:0;z-index:41;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(env(safe-area-inset-top) + 50px) 24px calc(env(safe-area-inset-bottom) + 26px);background:radial-gradient(circle at 50% 40%,#3a0d18f5,#12040afa);opacity:0;transition:opacity .3s;cursor:pointer;text-align:center}
+.premio.v{opacity:1}
+.premio .polaroid{width:min(74vw,320px);padding:12px 12px 0;background:#fffaf0;border-radius:4px;box-shadow:0 22px 44px #000d;transform:rotate(-2.5deg);animation:pop .55s cubic-bezier(.3,1.5,.5,1)}
+.premio .polaroid img,.premio .polaroid b{display:grid;place-items:center;width:100%;aspect-ratio:4/5;max-height:52vh;object-fit:cover;background:radial-gradient(circle at 50% 40%,#9d1b28,#4a0c16);color:var(--brass3);font:700 96px "Cinzel Decorative",serif}
+.premio .polaroid span{display:block;padding:10px 4px 14px;font:17px "Special Elite",monospace;color:var(--ink)}
+.premio p{max-width:360px;margin:6px 0 0;font:italic 20px/1.35 "EB Garamond",serif;color:var(--brass3)}
+.premio small{font:12px Cinzel,serif;color:var(--dim);animation:parpadeo 1.6s infinite}
+
+/* La cocinera, en la esquina de arriba */
+.cocina{position:relative;width:100%}
+.tortitas .figura{position:absolute;left:4px;bottom:88px;height:270px;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 10px #0008);transform-origin:50% 100%;animation:respira 3.6s ease-in-out infinite}
+.cocinera{position:absolute;left:min(50%,192px);right:10px;top:14px;pointer-events:none;text-align:left}
+.cocinera .dice{position:relative;padding:9px 12px;border-radius:12px;background:var(--paper);color:var(--ink);font:15px/1.35 "Special Elite",monospace;box-shadow:0 6px 14px #0007}
+.cocinera .dice::before{content:"";position:absolute;left:-8px;top:34px;border:8px solid transparent;border-right-color:var(--paper);border-left:0}
+.cocinera .dice b{display:block;font:700 12px Cinzel,serif;color:#7a1220}
+.cocinera .dice.nuevo{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+.premio .polaroid img{aspect-ratio:auto;height:auto;max-height:56vh}
+
 /* Aviso para pasar a la siguiente pregunta */
 .toca-seguir{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .4s;cursor:pointer}
 .toca-seguir.v{opacity:1}
 .toca-seguir span{width:100%;padding:44px 20px calc(env(safe-area-inset-bottom) + 22px);text-align:center;font:600 15px Cinzel,serif;color:var(--brass3);background:linear-gradient(transparent,#12040af2 55%);animation:parpadeo 1.8s infinite}
+
+/* Plomos fundidos */
+.cables .cable,.cables .clavija,.cables .hueco{transition:opacity .25s}
+.cables.apagada .cable{opacity:.04}
+.cables.apagada .clavija,.cables.apagada .hueco:not(.mal){opacity:.25}
+
+/* El piso visto desde arriba */
+.piso{position:relative;width:100%;height:min(64vh,600px);min-height:360px;border-radius:14px;overflow:hidden;background:#120806;box-shadow:inset 0 0 0 2px #a8721f,0 14px 30px #000a;touch-action:none;-webkit-user-select:none;user-select:none}
+.piso svg{display:block;width:100%;height:100%;cursor:pointer}
+.piso .sombra{pointer-events:none;transition:opacity .9s}
+.piso .sombra rect{fill:#0d0504;opacity:.86}
+.piso .sombra text{font:700 34px "Cinzel Decorative",serif;fill:#e3b04b;opacity:.35;text-anchor:middle;dominant-baseline:middle}
+.piso .sombra.fuera{opacity:0}
+.piso .meta{fill:none;stroke:#fff6d5;stroke-width:2;opacity:0;transition:opacity .2s}
+.piso .meta.v{opacity:.85}
+.piso .marca:not(.hecha)>*{animation:lateMarca 1.5s ease-in-out infinite}
+@keyframes lateMarca{50%{transform:scale(1.25)}}
+.piso .rotulo{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:7px 16px;border-radius:20px;background:#120407e0;border:1px solid var(--brass2);color:var(--brass3);font:700 14px Cinzel,serif;white-space:nowrap;pointer-events:none;opacity:0}
+.piso .rotulo.v{animation:rotulo 2.8s ease both}
+@keyframes rotulo{0%{opacity:0;transform:translate(-50%,-8px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+.lucia .nuca{display:none}
+.lucia.arriba .nuca{display:inline}
+.lucia.arriba .cara,.lucia.arriba .flequillo,.lucia.arriba .brillo{display:none}
+.lucia.dcha .cara{transform:translateX(3.5px)}
+.lucia.izda .cara{transform:translateX(-3.5px)}
+.lucia.anda .cuerpo{animation:andaCuerpo .34s ease-in-out infinite}
+.lucia.anda .pie1{animation:andaPie .34s ease-in-out infinite}
+.lucia.anda .pie2{animation:andaPie .34s -.17s ease-in-out infinite}
+@keyframes andaCuerpo{50%{transform:translateY(-1.8px) rotate(1.5deg)}}
+@keyframes andaPie{50%{transform:translateY(-4px)}}
+/* Habitación en primera persona */
+.piso.escena{touch-action:auto;animation:entraEscena .7s ease both}
+.escena .girar{height:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;cursor:grab}
+.escena .girar::-webkit-scrollbar{display:none}
+.escena .lienzo{position:relative;height:100%;width:max-content}
+.escena .lienzo img{display:block;height:100%;width:auto;max-width:none;-webkit-user-drag:none}
+.escena .punto{position:absolute;transform:translate(-50%,-50%);padding:0;margin:0;border:0;background:none;box-shadow:none;cursor:pointer;min-width:44px;min-height:44px}
+.escena .punto i{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle,#fffbe8 0,#ffe9a8b0 30%,#e3b04b00 70%);animation:lateMarca 1.5s ease-in-out infinite}
+.escena .punto.hecho i{width:18px;height:18px;margin:-9px;background:#2f6b12;border:2px solid #fff;animation:none;opacity:.85}
+.escena .salir{position:absolute;left:12px;top:12px;margin:0;padding:9px 16px;border-radius:20px;background:#120407e0;border:1px solid var(--brass2);color:var(--brass3);font:700 13px Cinzel,serif;box-shadow:none;white-space:nowrap}
+.escena .rotulo{top:72px}
+.escena .pista-giro{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 14px;border-radius:16px;background:#000a;color:#fff;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.escena .pista-giro.fuera{opacity:0}
+@keyframes entraEscena{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+/* Muñeca pintada: se ve una vista según hacia dónde camina */
+.pintado .de-lado,.pintado .de-espaldas,.pintado .p1,.pintado .p2,.pintado .arriba .de-frente,.pintado .dcha .de-frente,.pintado .izda .de-frente{display:none}
+.pintado .arriba .de-espaldas,.pintado .dcha .de-lado,.pintado .izda .de-lado{display:inline}
+.pintado .izda .de-lado{transform:scaleX(-1)}
+.pintado .anda .q{display:none}
+.pintado .anda .p1,.pintado .anda .p2{display:inline;animation:pasoA .5s step-end infinite}
+.pintado .anda .p2{animation-name:pasoB}
+.pintado .anda .cuerpo{animation-duration:.25s}
+@keyframes pasoA{0%{opacity:1}50%{opacity:0}}
+@keyframes pasoB{0%{opacity:0}50%{opacity:1}}
+/* En la ilustración, las pistas no brillan hasta pasado un rato */
+.escena .punto:not(.hecho) i{opacity:0;animation:pistaTarde 2s 60s ease-in-out infinite alternate}
+@keyframes pistaTarde{from{opacity:0}to{opacity:.8}}
+/* Habitación en 3D */
+.piso.tresd{height:min(70vh,680px);touch-action:none;background:#e9dcc6}
+.tresd canvas{display:block;width:100%;height:100%;touch-action:none;outline:0}
+.tresd .agachar,.tresd .ayuda,.tresd .encender{position:absolute;right:12px;bottom:14px;margin:0;padding:11px 15px;border-radius:22px;background:#120407d0;border:1px solid var(--brass2);color:var(--brass3);font:700 13px Cinzel,serif;box-shadow:none}
+.tresd .ayuda{bottom:66px}
+.tresd .encender{bottom:118px}
+.tresd .ayuda[hidden],.tresd .encender[hidden]{display:none}
+.tresd.de-cerca>button,.tresd.de-cerca .palanca,.tresd.de-cerca .rotulo{display:none}
+.palanca{position:absolute;left:66px;top:auto;bottom:14px;width:92px;height:92px;margin-left:-46px;border-radius:50%;border:2px solid #ffffffb0;background:#1204073a;pointer-events:none;opacity:.75;box-sizing:border-box}
+.palanca.v{margin-top:-46px;opacity:1}
+.palanca i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fffbe8e0;box-shadow:0 2px 8px #0008}
+.tresd .aviso{position:absolute;left:50%;top:64px;transform:translateX(-50%);width:max-content;max-width:86%;padding:9px 16px;border-radius:16px;background:#120407e6;color:#fff6e2;font-size:15px;text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
+.tresd .aviso.v{opacity:1}
+.tresd.cargando::after{content:'Entrando…';position:absolute;inset:0;display:grid;place-items:center;background:#1c0c08;color:var(--brass3);font:700 17px Cinzel,serif}
+.piso .mirar{position:absolute;right:14px;bottom:18px;margin:0;padding:14px 22px;border-radius:26px;background:var(--brass2);border:1px solid #fff6d5;color:#1c0b06;font:700 15px Cinzel,serif;box-shadow:0 4px 14px #000a}
+.piso .mirar[hidden]{display:none}
+
+.recuerdo{position:relative;display:grid;place-items:center;margin:14px auto;max-width:420px;border-radius:14px;overflow:hidden;background:#120407;box-shadow:0 10px 30px #0008}
+.recuerdo video{display:block;width:100%;max-height:62vh;object-fit:contain}
+.recuerdo .ver{position:absolute}
+.recuerdo .ver[hidden]{display:none}
+.marco-piso{position:relative}
+.recuento{position:absolute;right:12px;top:12px;z-index:5;padding:9px 14px;border-radius:20px;background:#120407e0;border:1px solid var(--brass2);color:#fff6e2;font:500 15px "EB Garamond",serif;pointer-events:none;white-space:nowrap}
+.recuento b{color:var(--brass3);font-weight:700}
+.estado-juego[hidden]{display:none}
+.al-reto{display:block;margin:4px auto 10px;padding:10px 20px;min-height:44px;font-size:17px}
+.marco-piso .piso .rotulo{top:66px}
+
+.claves{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.claves li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 14px;border:1px dashed #e3b04b66;border-radius:12px;color:var(--dim)}
+.claves b{font:400 19px/1 "Special Elite",monospace;letter-spacing:.12em}
+.claves .si{border-style:solid;border-color:var(--brass);color:var(--brass3)}

@@ -470,13 +470,14 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
   let musica = null, musicaGain = null;
   function arrancarMusica() {
     if (!ctx || musica) return;
-    musica = 'cargando';
+    musica = 'cargando'; const mio = ctx;
     fetch('sonidos/musica.mp3').then(r => r.arrayBuffer()).then(b => new Promise((ok, mal) => ctx.decodeAudioData(b, ok, mal))).then(a => {
+      if (mio !== ctx) return; // ese audio ya se descartó
       const s = ctx.createBufferSource(); s.buffer = a; s.loop = true;
       musicaGain = ctx.createGain(); musicaGain.gain.value = 0.0001;
       s.connect(musicaGain).connect(ctx.destination); s.start();
       musica = s; volumenMusica();
-    }).catch(() => { musica = null; });
+    }).catch(() => { if (mio === ctx) musica = null; });
   }
   function volumenMusica() {
     if (!musicaGain) return;

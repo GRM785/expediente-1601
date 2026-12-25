@@ -22,12 +22,21 @@ window.Caso = (() => {
     while (prog.paso < dia.pasos.length) {
       const p = dia.pasos[prog.paso];
       prog.sub = prog.sub || {}; // avance dentro del paso, por si cierra a medias
-      await PASOS[p.t](p, prog.sub);
+      if (PASOS[p.t]) await PASOS[p.t](p, prog.sub);
+      else { // pasos que viven en su propio archivo (<tipo>.js), que solo se carga el día que hace falta
+        while (!(await cargarExtra(p.t))) { html(cabecera() + '<p>No he podido cargar esta parte. Mira si tienes conexión.</p>'); await boton('Volver a intentarlo'); }
+        await window.PASOS_EXTRA[p.t](p, prog.sub, {S, html, cabecera, habla, intro, boton, tocar, raiz, PASOS, esperaToque: tocar});
+      }
       prog.paso++; delete prog.sub; S.guardar();
     }
     prog.hecho = true; S.guardar();
     alSalir && alSalir();
   }
+
+  const cargarExtra = t => new Promise(ok => {
+    if ((window.PASOS_EXTRA || {})[t]) return ok(true);
+    const s = document.createElement('script'); s.src = t + '.js'; s.onload = () => ok(!!(window.PASOS_EXTRA || {})[t]); s.onerror = () => { s.remove(); ok(false); }; document.head.appendChild(s);
+  });
 
   // ---------- Piezas comunes ----------
   const html = (s) => { raiz.innerHTML = s; S.scrollArriba(); };
@@ -75,6 +84,14 @@ window.Caso = (() => {
   }
 
   // ---------- Pasos ----------
+  // La habitación en 3D pesa más, así que solo se carga al entrar. Si el móvil no puede con ella, sale la ilustración.
+  let puede3D;
+  const cargar3D = () => new Promise(si => {
+    const ok = v => { puede3D = v; si(v); };
+    if (puede3D == null && !document.createElement('canvas').getContext('webgl2')) { ok(false); return; }
+    if (window.Sala3D) { ok(true); return; }
+    const s = document.createElement('script'); s.src = 'sala3d.js'; s.onload = () => ok(!!window.Sala3D); s.onerror = () => { s.remove(); ok(false); }; document.head.appendChild(s);
+  });
   const PASOS = {
     // Carpeta del caso que se abre y nota del remitente a máquina.
     async nota(p) {
@@ -94,7 +111,7 @@ window.Caso = (() => {
       for (let i = sub.q || 0; i < p.items.length; i++) {
         const it = p.items[i];
         if (!it.mezcla) { it.ops.sort(() => Math.random() - 0.5); it.mezcla = true; }
-        html(cabecera() + '<h2>' + p.titulo + '</h2><div class="ficha"><div class="n">Pregunta ' + (i + 1) + ' de ' + p.items.length + '</div><div class="q">' + it.q + '</div><div class="ops">' +
+        html(cabecera() + '<h2>' + p.titulo + '</h2><div class="ficha"><div class="n">Pregunta ' + (i + 1) + ' de ' + p.items.length + '</div>' + (it.foto ? '<img class="prueba" src="' + it.foto + '" alt="">' : '') + '<div class="q">' + it.q + '</div><div class="ops">' +
           it.ops.map((o, j) => '<button class="op" data-j="' + j + '">' + o.x + '</button>').join('') + '</div><p class="respuesta" id="resp"></p><div class="sellito" id="sellito"></div></div>');
         await new Promise(ok => {
           raiz.querySelector('.ops').onclick = async e => {
@@ -189,6 +206,7 @@ window.Caso = (() => {
       html(cabecera() + '<h2>' + (p.titulo || 'La lupa de Bimbo') + '</h2><div class="progreso" id="halladas"></div><p class="busca" id="busca"></p><div class="marco"><div id="foto-lupa"></div></div>' +
         '<div class="olfato"><span id="olf-t">Frío</span><div><i id="olf"></i></div></div><div class="row"><button class="ghost" id="b-olfato"></button></div>');
       const caja = document.getElementById('foto-lupa'), ba = document.getElementById('b-olfato');
+      caja.style.setProperty('--luz', p.luz || .3); // fotos nocturnas: más luz de base
       const lu = window.Lupa(caja, p.foto, {alMover: c => { document.getElementById('olf').style.left = c * 100 + '%'; document.getElementById('olf-t').textContent = c > .88 ? '¡Ahí!' : c > .68 ? 'Caliente' : c > .4 ? 'Templado' : 'Frío'; }});
       const pintar = () => {
         document.getElementById('halladas').innerHTML = p.pistas.map((_, i) => '<i class="' + (i < sub.n ? 'hecha' : i === sub.n ? 'ahora' : '') + '"></i>').join('');
@@ -214,6 +232,132 @@ window.Caso = (() => {
       await habla('celebra', p.alFinal);
     },
 
+    // La maraña de cables. `sub.r` es la ronda y `sub.hechos`, los cables ya unidos.
+    async cables(p, sub) {
+      if (sub.r == null) { await intro(p.pose || 'sorpresa', p.dice); sub.r = 0; sub.ayudas = p.ayudas || 2; S.guardar(); }
+      while (sub.r < p.rondas.length) {
+        html(cabecera() + '<h2>' + p.titulo + '</h2>' + (p.rondas.length > 1 ? '<div class="progreso">' + p.rondas.map((_, i) => '<i class="' + (i < sub.r ? 'hecha' : i === sub.r ? 'ahora' : '') + '"></i>').join('') + '</div>' : '') + '<p class="estado-juego" id="est"></p><div id="cables"></div>' + (p.rondas[sub.r].premios ? '<div class="album" id="album"></div>' : '') + '<div class="row"><button class="ghost" id="b-ay"></button></div>');
+        const est = document.getElementById('est'), ba = document.getElementById('b-ay');
+        est.textContent = p.rondas[sub.r].nombres ? 'Toca un nombre y después la letra donde acaba su cable.' : 'Toca un número y después la letra donde acaba su cable.';
+        // Recompensas: una foto por cable. Sin `foto` sale la inicial, para que el juego funcione igual.
+        const pr = p.rondas[sub.r].premios, retrato = q => q.foto ? '<img src="' + q.foto + '" alt="">' : '<b>' + q.nombre[0] + '</b>';
+        const album = () => { if (pr) document.getElementById('album').innerHTML = pr.map((q, i) => (sub.hechos || []).includes(i) ? '<button type="button" data-i="' + i + '" aria-label="Foto de ' + q.nombre + '">' + retrato(q) + '</button>' : '<i>?</i>').join(''); };
+        const premio = async q => {
+          const c = document.createElement('div'); c.className = 'premio';
+          c.innerHTML = '<div class="polaroid">' + retrato(q) + '<span>' + q.pie + '</span></div><p>' + q.r + '</p><small>toca para seguir ▸</small>';
+          document.body.appendChild(c); void c.offsetWidth; c.classList.add('v'); S.SFX.magia(); S.rafaga(innerWidth / 2, innerHeight * .4, 70, 7);
+          const t0 = Date.now(); await new Promise(ok => { c.onclick = () => { if (Date.now() - t0 > 600) ok(); }; });
+          c.onclick = null; c.classList.remove('v'); setTimeout(() => c.remove(), 350);
+        };
+        album();
+        if (pr) document.getElementById('album').onclick = e => { const b = e.target.closest('button'); if (b) { S.despertar(); premio(pr[b.dataset.i]); } };
+        const pintar = () => { ba.textContent = sub.ayudas ? 'Seguir un cable (quedan ' + sub.ayudas + ')' : 'Sin ayudas'; ba.disabled = !sub.ayudas; };
+        pintar();
+        let fallos = 0;
+        await new Promise(ok => {
+          const cb = window.Cables(document.getElementById('cables'), p.rondas[sub.r], {
+            hechos: sub.hechos, sonido: {coger: () => S.SFX.tic()},
+            alUnir: async (h, e, i) => { sub.hechos = h; S.guardar(); S.SFX.metal(); S.rafaga(...S.centro(e), 25, 4); const q = p.rondas[sub.r].cables.length - h.length; est.textContent = q ? 'Conectado. ' + (q === 1 ? 'Queda uno.' : 'Quedan ' + q + '.') : '¡Todos conectados!'; if (pr) { await S.espera(900); album(); await premio(pr[i]); } },
+            alFallar: () => { S.SFX.colgar(); est.textContent = p.fallos[fallos++ % p.fallos.length]; },
+            alAcabar: ok
+          });
+          if ((sub.hechos || []).length === p.rondas[sub.r].cables.length) ok(); // cerró justo al terminar la ronda
+          ba.onclick = () => { if (!sub.ayudas) return; S.despertar(); sub.ayudas--; S.guardar(); pintar(); cb.ayuda(); };
+        });
+        S.SFX.magia(); S.rafaga(...S.centro(document.getElementById('cables')), 70, 7);
+        await S.espera(900);
+        sub.r++; delete sub.hechos; S.guardar();
+        if (sub.r < p.rondas.length && p.entre && p.entre[sub.r - 1]) { html(cabecera()); await habla('lupa', [p.entre[sub.r - 1]]); }
+      }
+      html(cabecera());
+      await habla('celebra', p.alFinal);
+    },
+
+    // Las tortitas de María. `sub.platos` guarda cómo están repartidas.
+    async tortitas(p, sub) {
+      if (sub.r == null) { await intro(p.pose || 'senala', p.dice); sub.r = 0; S.guardar(); }
+      while (sub.r < p.rondas.length) {
+        const ro = p.rondas[sub.r], co = p.cocinera; // la cocinera comenta desde su esquina
+        html(cabecera() + '<h2>' + p.titulo + '</h2><div class="progreso">' + p.rondas.map((_, i) => '<i class="' + (i < sub.r ? 'hecha' : i === sub.r ? 'ahora' : '') + '"></i>').join('') + '</div><p class="estado-juego" id="est"></p><div class="cocina"><div id="tortitas"></div>' + (co ? '<div class="cocinera"><div class="dice"><b>' + co.nombre + '</b><span id="co-t"></span></div></div>' : '') + '</div><p class="small" id="movs" style="margin:12px 0 0"></p><div class="row" style="padding-top:12px"><button class="ghost" id="b-otra">Empezar de nuevo</button></div>');
+        const est = document.getElementById('est'), cuenta = m => { document.getElementById('movs').textContent = m === 1 ? '1 movimiento' : (m || 0) + ' movimientos'; };
+        est.textContent = 'Todas al plato de María. Nunca una grande encima de una pequeña.';
+        const decir = x => { const e = co ? document.getElementById('co-t') : est; e.textContent = x; const c = e.parentNode; if (co) { c.classList.remove('nuevo'); void c.offsetWidth; c.classList.add('nuevo'); } };
+        if (co) decir(co.inicio[sub.r]);
+        let fallos = 0;
+        await new Promise(ok => {
+          const montar = () => { cuenta(sub.mov); window.Tortitas(document.getElementById('tortitas'), {platos: sub.platos || ro.platos, meta: 2, mov: sub.mov, figura: co && co.img}, {
+            sonido: {coger: () => S.SFX.tic(), dejar: () => S.SFX.paso()},
+            alMover: (pl, m) => { sub.platos = pl; sub.mov = m; S.guardar(); cuenta(m); if (co && m === 8) decir(co.mitad); },
+            alFallar: () => { S.SFX.metal(); decir(p.fallos[fallos++ % p.fallos.length]); },
+            alAcabar: ok
+          }); };
+          montar();
+          if (sub.platos && sub.platos[2].length === ro.platos.flat().length) ok(); // cerró justo al terminar la ronda
+          document.getElementById('b-otra').onclick = () => { S.despertar(); delete sub.platos; delete sub.mov; S.guardar(); S.SFX.papel(); montar(); };
+        });
+        document.getElementById('b-otra').disabled = true;
+        decir(co ? co.fin[sub.r] : '¡Perfectas!'); S.SFX.magia(); S.rafaga(...S.centro(document.querySelector('.tortitas .meta i')), 70, 7);
+        await S.espera(2000);
+        sub.r++; delete sub.platos; delete sub.mov; S.guardar();
+        if (sub.r < p.rondas.length && p.entre && p.entre[sub.r - 1]) { html(cabecera()); await habla('sorpresa', [p.entre[sub.r - 1]]); }
+      }
+      html(cabecera());
+      await habla('celebra', p.alFinal);
+    },
+
+    // El piso visto desde arriba. `sub.hechos` son los objetos resueltos y `sub.en`, el enigma que está a medias.
+    // Cada objeto lleva `dice` (lo que comenta Bimbo) y puede llevar `enigma`: cualquier otro paso (preguntas, lupa, puzle…).
+    async piso(p, sub) {
+      if (!sub.hechos) { await intro(p.pose || 'lupa', p.dice); sub.hechos = []; sub.vistas = []; S.guardar(); }
+      const tocables = p.objetos.filter(o => o.dice || o.enigma), estilo = localStorage.getItem('pisoEstilo') || '3dr', realista = /^(realista|3d)/.test(estilo), en3D = s => /^3d/.test(estilo) && s && s.tresd && puede3D !== false;
+      sub.hechos = sub.hechos.filter(id => tocables.some(o => o.id === id)); let recien = null;
+      // Con todos los indicios vistos, ella elige: seguir mirando (`sub.mira`, con un botón siempre a la vista para irse) o pasar a lo siguiente
+      const RETO = p.seguir || 'Continuar';
+      while (true) {
+        if (sub.hechos.length >= tocables.length && !sub.mira) {
+          html(cabecera()); if (!sub.fin) { await habla('celebra', p.alFinal); sub.fin = true; S.guardar(); }
+          html(cabecera() + '<h2>' + p.titulo + '</h2><p class="estado-juego">Ya tienes los ' + tocables.length + ' indicios. Puedes seguir mirando el piso y volver a consultarlos, o ir ya al reto.</p>');
+          if (await new Promise(ok => { boton(RETO).then(() => ok(true)); boton('Seguir mirando el piso', 'ghost').then(() => ok(false)); })) return;
+          sub.mira = true; S.guardar();
+        }
+        let o = tocables.find(x => x.id === sub.en);
+        if (!o) {
+          html(cabecera() + '<h2>' + p.titulo + '</h2><p class="estado-juego" id="est"></p>' + (sub.mira ? '<button type="button" class="al-reto" id="al-reto">' + RETO + '</button>' : '') + '<div class="marco-piso"><div id="piso"></div><div class="recuento" role="status">Indicios: <b>' + sub.hechos.length + '</b> de ' + tocables.length + '</div></div>');
+          const est = document.getElementById('est'); // el recuento es uno solo, para todo el piso; esta línea solo explica cómo moverse al empezar
+          est.hidden = !!sub.hechos.length; est.textContent = 'Mueve el círculo para caminar y entra en las habitaciones. Una estrella en la puerta avisa de que dentro queda algún indicio.';
+          const caja = document.getElementById('piso'), tresd = sub.escena && en3D(p.plano.salas.find(s => s.id === sub.escena)) && await cargar3D(), sala = p.plano.salas.find(s => s.id === sub.escena && (tresd || (realista && s.escena)));
+          if (sub.escena && !sala) delete sub.escena;
+          const irse = new Promise(ok => { if (sub.mira) document.getElementById('al-reto').onclick = () => ok('reto'); });
+          if (tresd) est.textContent = 'Camina con el círculo de la izquierda y desliza el dedo a la derecha para mirar. Toca lo que te llame la atención.';
+          if (sala) o = await Promise.race([irse, new Promise(ok => window[tresd ? 'Sala3D' : 'Escena'](caja, sala, {real: estilo === '3dr' && sala.real, paso: () => S.SFX.paso(), objetos: tocables, hechos: sub.hechos, recien, vista: sub.giro,
+            alGirar: v => { sub.giro = v; S.guardar(); }, alFaltar: id => { sub.falta = [...new Set([...(sub.falta || []), id])]; S.guardar(); }, alMirar: x => { S.SFX.magia(); ok(x); }, alSalir: () => { S.SFX.tic(); sub.pos = sala.salida; delete sub.escena; delete sub.giro; S.guardar(); ok(null); }}))]);
+          else o = await Promise.race([irse, new Promise(ok => { window.PISO = window.Piso(caja, p.plano, {realista, objetos: p.objetos, hechos: sub.hechos, vistas: sub.vistas, pos: sub.pos, sonido: {paso: () => S.SFX.paso()},
+            alEntrar: (s, v) => { sub.vistas = v; if (en3D(s) || (realista && s.escena)) { sub.escena = s.id; delete sub.giro; S.guardar(); setTimeout(ok, 350, null); } else S.guardar(); }, alMover: xy => { sub.pos = xy; S.guardar(); }, alMirar: x => { S.SFX.magia(); ok(x); }}); })]);
+          if (o === 'reto') { S.SFX.tic(); return; }
+          recien = o && o.id;
+          if (!o) continue; // ha entrado o salido de una habitación en primera persona
+          // Ya visto: se vuelve a contar entero, pero no suma ni deja nada a medias
+          if (sub.hechos.includes(o.id)) { if (o.dice) await habla(o.pose || 'lupa', o.dice); if (o.enigma) await PASOS[o.enigma.t](o.enigma, {}); recien = null; continue; }
+          sub.en = o.id; S.guardar();
+          // `diceTras`: otra frase si antes ya había tocado algo que necesitaba esto (la tele sin el mando)
+          if (o.dice) await habla(o.pose || 'lupa', o.diceTras && (sub.falta || []).includes(o.diceTras.id) ? o.diceTras.dice : o.dice);
+        }
+        if (o.enigma) { sub.e = sub.e || {}; await PASOS[o.enigma.t](o.enigma, sub.e); }
+        sub.hechos.push(o.id); delete sub.en; delete sub.e; S.guardar();
+      }
+    },
+
+    // Vídeo real: se ve cuando ella toca, con sonido, y se puede repetir. p.video, p.titulo, p.dice (Bimbo, al acabar).
+    async video(p) {
+      html(cabecera() + '<div class="recuerdo"><video playsinline webkit-playsinline preload="auto" src="' + p.video + '"' + (p.cartel ? ' poster="' + p.cartel + '"' : '') + '></video><button type="button" class="ver">▶ ' + (p.titulo || 'Ver el vídeo') + '</button></div>');
+      const v = document.querySelector('.recuerdo video'), b = document.querySelector('.recuerdo .ver');
+      b.onclick = () => { S.despertar(); S.musica(0.0001); b.hidden = true; v.play().catch(() => { b.hidden = false; }); };
+      await new Promise(ok => { v.onended = ok; v.onerror = ok; });
+      S.musica(); b.textContent = '↻ Verlo otra vez'; b.hidden = false; v.onended = () => { S.musica(); b.hidden = false; };
+      await boton(p.boton || 'Continuar'); v.pause(); S.musica();
+      if (p.dice) await habla(p.pose || 'celebra', p.dice);
+    },
+
     // Reto por WhatsApp: el cómplice tiene el código.
     async whatsapp(p, sub) {
       if (!sub.visto) { await intro('senala', p.dice); sub.visto = true; S.guardar(); }
@@ -221,6 +365,7 @@ window.Caso = (() => {
       html(cabecera() + '<div class="reto"><h3>' + WA + (p.tituloReto || 'Reto para tu cómplice') + '</h3><p>' + p.reto + '</p>' +
         (p.personas ? '<ul class="personas" id="personas">' + p.personas.map((x, i) => '<li><button type="button" data-i="' + i + '"' + (sub.avisados.includes(i) ? ' class="si"' : '') + '>' + x + '</button></li>').join('') + '</ul>' : '') +
         '<a class="boton-wa" href="whatsapp://">' + WA + 'Abrir WhatsApp</a>' +
+        (p.codigos ? '<ul class="claves" id="claves"></ul>' : '') +
         '<form class="codigo" id="form"><input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código" aria-label="Código"><button>Comprobar</button></form></div>' +
         '<p class="espera-txt">¿Aún no te han contestado? No pasa nada. Tu avance está guardado: puedes cerrar y volver cuando tengas el código.</p><div class="row" id="r-salir"><button class="ghost">Volver al cofre</button></div>');
       if (p.personas) document.getElementById('personas').onclick = e => {
@@ -229,13 +374,26 @@ window.Caso = (() => {
         b.classList.toggle('si'); S.guardar();
       };
       document.querySelector('#r-salir button').onclick = () => { S.despertar(); salir && salir(); };
+      // Varios códigos, uno por persona: se aceptan en cualquier orden y los acertados quedan guardados
+      sub.claves = sub.claves || {};
+      const claves = () => { document.getElementById('claves').innerHTML = p.codigos.map((c, i) => '<li' + (sub.claves[i] ? ' class="si"' : '') + '><span>' + c.de + '</span><b>' + (sub.claves[i] || '· · · · · ·') + '</b></li>').join(''); };
+      if (p.codigos) claves();
       let fallos = 0;
       await new Promise(ok => {
+        if (p.codigos && p.codigos.every((c, k) => sub.claves[k])) return ok();
         document.getElementById('form').onsubmit = e => {
           e.preventDefault(); S.despertar();
           const v = normal(document.getElementById('cod').value);
           if (!v) return;
           document.activeElement.blur();
+          if (p.codigos) {
+            const h = huella(v), i = p.codigos.findIndex(c => c.codigo === h), campo = document.getElementById('cod');
+            if (i >= 0) {
+              const nueva = !sub.claves[i]; sub.claves[i] = v; S.guardar(); claves(); campo.value = ''; S.SFX.golpe(); S.rafaga(...S.centro(campo), 60, 6);
+              if (p.codigos.every((c, k) => sub.claves[k])) ok(); else if (nueva) habla('celebra', p.aciertos[0]);
+              return;
+            }
+          }
           if (huella(v) === p.codigo) { S.SFX.golpe(); S.rafaga(...S.centro(document.getElementById('cod')), 60, 6); ok(); return; }
           const f = document.getElementById('form'); f.classList.remove('mal'); void f.offsetWidth; f.classList.add('mal'); S.SFX.metal();
           habla('sorpresa', [p.fallos[fallos++ % p.fallos.length]]);
@@ -349,7 +507,7 @@ window.Caso = (() => {
           ops.innerHTML = l.ops.map((o, j) => '<button class="op" data-j="' + j + '">' + o.x + '</button>').join('');
           await new Promise(ok => { ops.onclick = async e => { const b = e.target.closest('.op'); if (!b || b.disabled) return; S.despertar(); const o = l.ops[b.dataset.j];
             sub.innerHTML = '<p class="tu">Tú: ' + o.x + '</p>' + (o.r ? '<p>' + o.r + '</p>' : ''); S.SFX.tic();
-            if (o.ok) { ops.innerHTML = ''; await S.espera(2600); ok(); } else { b.disabled = true; b.classList.add('mal'); } }; });
+            if (o.ok) { ops.innerHTML = ''; if (!(o.audio && await S.voz(o.audio))) await S.espera(2600); ok(); } else { b.disabled = true; b.classList.add('mal'); } }; });
           continue;
         }
         sub.innerHTML = '<p' + (l.yo ? ' class="tu"' : '') + '>' + (l.q ? '<b>' + l.q + ':</b> ' : '') + l.x + '</p>';
