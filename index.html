@@ -414,11 +414,46 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
   // En iPhone, que suene aunque el móvil esté en silencio.
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
   // La música arranca con el primer toque en cualquier sitio.
-  addEventListener('pointerdown', function toque() { if ($('instalar').classList.contains('on')) return; removeEventListener('pointerdown', toque); despertar(); });
+  // Safari solo deja activar el sonido al terminar un toque (touchend/click), y puede volver a cortarlo
+  // tras un vídeo, una llamada o un cambio de app: se reintenta en cada toque hasta que suene.
+  let fallos = 0, mudo = null;
+  // Con el iPhone en silencio, Safari calla los efectos y la música pero no los vídeos ni los <audio>.
+  // Un <audio> sin sonido en bucle hace que todo cuente como reproducción y se oiga.
+  function llaveSilencio() {
+    try {
+      if (!mudo) {
+        const n = 8000, v = new DataView(new ArrayBuffer(44 + n)), txt = (p, t) => [...t].forEach((l, i) => v.setUint8(p + i, l.charCodeAt(0)));
+        txt(0, 'RIFF'); v.setUint32(4, 36 + n, true); txt(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); txt(36, 'data'); v.setUint32(40, n, true);
+        for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+        mudo = document.createElement('audio'); mudo.loop = true; mudo.preload = 'auto'; mudo.setAttribute('playsinline', ''); mudo.setAttribute('x-webkit-airplay', 'deny');
+        mudo.src = 'data:audio/wav;base64,' + btoa(String.fromCharCode(...new Uint8Array(v.buffer)));
+      }
+      if (sonidoOn && mudo.paused) { const r = mudo.play(); if (r) r.catch(() => {}); }
+    } catch (x) {}
+  }
+  function tocar(e) {
+    if ($('instalar').classList.contains('on')) return;
+    if (esIphone) llaveSilencio();
+    if (ctx && fallos >= 2) { try { ctx.close(); } catch (x) {} ctx = null; cargado = false; musica = null; musicaGain = null; fallos = 0; }
+    if (!ctx || ctx.state !== 'running') despertar();
+    if (e.type !== 'click' || !ctx) return;
+    // Dos toques seguidos sin que el reloj del audio avance: está atascado y se crea de nuevo.
+    const c = ctx, t0 = c.currentTime;
+    setTimeout(() => { if (c === ctx) fallos = c.state === 'running' && c.currentTime > t0 ? 0 : fallos + 1; }, 700);
+  }
+  ['pointerup', 'touchend', 'click'].forEach(t => addEventListener(t, tocar, {capture: true, passive: true}));
+  const reanudar = () => { if (document.hidden) { if (mudo) mudo.pause(); return; } if (mudo) llaveSilencio(); if (ctx && ctx.state !== 'running') { const r = ctx.resume(); if (r) r.catch(() => {}); } };
+  document.addEventListener('visibilitychange', reanudar);
+  addEventListener('pageshow', reanudar);
+  ['ended', 'pause'].forEach(t => document.addEventListener(t, () => setTimeout(reanudar, 60), true));
   function despertar() {
     try {
       if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === 'suspended') ctx.resume();
+      if (ctx.state !== 'running') {
+        const r = ctx.resume(); if (r) r.catch(() => {});
+        const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0);
+      }
       cargar(); arrancarMusica();
     } catch (e) { ctx = null; }
   }
