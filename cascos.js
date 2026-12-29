@@ -1,0 +1,3 @@
+// Paso `cascos` (día 30), «La fiesta de los cascos». El juego va dentro de playa.js, que comparte three.js con «Las tres fotos»; aquí solo se carga.
+(() => { const trae = () => new Promise(ok => { if (window.FIESTA30) return ok(true); const s = document.createElement('script'); s.src = 'playa.js'; s.onload = () => ok(!!window.FIESTA30); s.onerror = () => { s.remove(); ok(false); }; document.head.appendChild(s); });
+  window.PASOS_EXTRA = window.PASOS_EXTRA || {}; window.PASOS_EXTRA.cascos = async (p, sub, H) => { while (!await trae()) { H.html(H.cabecera() + '<p>No he podido cargar la fiesta. Mira si tienes conexión.</p>'); await H.boton('Volver a intentarlo'); } return window.FIESTA30(p, sub, H); }; })();

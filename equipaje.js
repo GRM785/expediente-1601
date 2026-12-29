@@ -1,0 +1,3 @@
+// Paso `equipaje` (día 30), «La maleta de Ibiza». El juego va dentro de playa.js, que comparte three.js con «Las tres fotos»; aquí solo se carga.
+(() => { const trae = () => new Promise(ok => { if (window.EQUIPAJE30) return ok(true); const s = document.createElement('script'); s.src = 'playa.js'; s.onload = () => ok(!!window.EQUIPAJE30); s.onerror = () => { s.remove(); ok(false); }; document.head.appendChild(s); });
+  window.PASOS_EXTRA = window.PASOS_EXTRA || {}; window.PASOS_EXTRA.equipaje = async (p, sub, H) => { while (!await trae()) { H.html(H.cabecera() + '<p>No he podido cargar la maleta. Mira si tienes conexión.</p>'); await H.boton('Volver a intentarlo'); } return window.EQUIPAJE30(p, sub, H); }; })();
