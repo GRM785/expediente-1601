@@ -336,6 +336,7 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
 <script src="puzle.js"></script>
 <script src="llave.js"></script>
 <script src="lupa.js"></script>
+<script src="cables.js"></script>
 <script src="tortitas.js"></script>
 <script src="dias.js"></script>
 <script src="caso.js"></script>
@@ -576,7 +577,7 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
     if (viejo) { viejo.classList.add('sale'); await espera(550); viejo.classList.remove('on', 'sale', 'entra'); }
     actual = id;
     const s = $(id); s.classList.add('on', 'entra'); scrollTo(0, 0);
-    ({carta, encargo, reglas, cofre, caso: () => window.Caso.jugar(casoK, () => ver('cofre'))}[id] || (() => {}))();
+    ({carta, encargo, reglas, cofre, caso: () => { const s = suelto; suelto = null; window.Caso.jugar(casoK, () => ver('cofre'), s); }}[id] || (() => {}))();
   }
 
   /* 1. Sobre */
@@ -738,10 +739,15 @@ ol.pasos li::before{content:counter(p);font:700 17px Cinzel,serif;color:#2a0c12;
     for (let i = diaHoy(); i >= 0; i--) { const k = claveDia(i); if (window.DIAS && window.DIAS[k] && !((estado.dias || {})[k] || {}).hecho) v.push(i); }
     return v;
   }
-  let objetivo = 0, casoK = null;
+  let objetivo = 0, casoK = null, suelto = null;
   function marcador() {
     const ps = pendientes(), h = diaHoy();
     clearInterval(reloj);
+    if (!ps.length && ahora() >= Date.UTC(2027, 0, 16, 8)) { // la cuenta atrás ha llegado a cero
+      if (window.Final && window.Final({$, estado, abrir: (k, s) => { despertar(); casoK = k; suelto = s; ver('caso'); }})) return;
+      $('prox-t').textContent = 'El cofre está a punto de abrirse. Vuelve en un rato.'; $('prox-f').textContent = ''; $('reloj').innerHTML = '';
+      return;
+    }
     if (ps.length) {
       const empezada = i => ((estado.dias || {})[claveDia(i)] || {}).paso > 0 || !!((estado.dias || {})[claveDia(i)] || {}).sub;
       const texto = i => i === h ? (empezada(i) ? 'Seguir la prueba de hoy' : 'Abrir la prueba de hoy') : (empezada(i) ? 'Seguir la del ' : 'Prueba del ') + fechaTxt(i);

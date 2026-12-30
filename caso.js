@@ -13,10 +13,15 @@ window.Caso = (() => {
 
   let S, raiz, dia, clave, prog, salir;
 
-  async function jugar(k, alSalir) {
+  async function jugar(k, alSalir, suelto) {
     S = window.SL; dia = leerDia(k); clave = k; salir = alSalir;
     raiz = document.getElementById('caso-in');
     if (!dia) { raiz.innerHTML = '<p>Esta prueba todavía no ha llegado.</p>'; return; }
+    if (suelto) {
+      prog = {paso: suelto.paso};
+      await suelto.ver(dia, {S, html, cabecera, habla, intro, boton, tocar, raiz, PASOS, cargarExtra, esperaToque: tocar});
+      alSalir && alSalir(); return;
+    }
     S.estado.dias = S.estado.dias || {};
     prog = S.estado.dias[k] = S.estado.dias[k] || {paso: 0};
     while (prog.paso < dia.pasos.length) {
@@ -390,7 +395,11 @@ window.Caso = (() => {
             const h = huella(v), i = p.codigos.findIndex(c => c.codigo === h), campo = document.getElementById('cod');
             if (i >= 0) {
               const nueva = !sub.claves[i]; sub.claves[i] = v; S.guardar(); claves(); campo.value = ''; S.SFX.golpe(); S.rafaga(...S.centro(campo), 60, 6);
-              if (p.codigos.every((c, k) => sub.claves[k])) ok(); else if (nueva) habla('celebra', p.aciertos[0]);
+              if (p.codigos.every((c, k) => sub.claves[k])) ok(); else if (nueva) {
+                // c.dice: lo que contesta Bimbo a esa palabra; p.casi: se añade cuando solo falta la última persona de la lista
+                const casi = p.casi && p.codigos.every((c, k) => sub.claves[k] || k === p.codigos.length - 1);
+                habla('celebra', (p.codigos[i].dice || p.aciertos[0]).concat(casi ? p.casi : []));
+              }
               return;
             }
           }
